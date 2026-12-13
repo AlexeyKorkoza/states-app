@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 
 import type { RequestHandler } from "express";
 
-const REQUEST_ID_HEADER = "x-request-id";
+import { REQUEST_ID_HEADER } from "../constants/constants.js";
 
 function readIncomingRequestId(value: string | undefined): string | undefined {
   if (value === undefined) {

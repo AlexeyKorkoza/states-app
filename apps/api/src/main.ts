@@ -1,5 +1,7 @@
+import { existsSync } from "node:fs";
 import type { Server } from "node:http";
-import { pathToFileURL } from "node:url";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 import type { Logger } from "pino";
 
@@ -13,6 +15,15 @@ function isExecutedDirectly(): boolean {
     return false;
   }
   return import.meta.url === pathToFileURL(entryPath).href;
+}
+
+function loadLocalEnvironmentFile(): void {
+  const moduleDirectory = dirname(fileURLToPath(import.meta.url));
+  const environmentFilePath = resolve(moduleDirectory, "../.env");
+  if (!existsSync(environmentFilePath)) {
+    return;
+  }
+  process.loadEnvFile(environmentFilePath);
 }
 
 function registerShutdown(server: Server, logger: Logger): void {
@@ -38,6 +49,7 @@ function registerShutdown(server: Server, logger: Logger): void {
  * Parses the environment, listens on the configured port, and closes on SIGINT and SIGTERM.
  */
 export function startServer(): void {
+  loadLocalEnvironmentFile();
   const environment = parseEnvironment(process.env);
   const logger = createLogger(environment.logLevel);
   const app = createApp({ environment, logger });
