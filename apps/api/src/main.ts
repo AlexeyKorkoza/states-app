@@ -1,0 +1,56 @@
+import type { Server } from "node:http";
+import { pathToFileURL } from "node:url";
+
+import type { Logger } from "pino";
+
+import { createApp } from "./app.js";
+import { parseEnvironment } from "./core/config/environment.js";
+import { createLogger } from "./core/logging/logger.js";
+
+function isExecutedDirectly(): boolean {
+  const entryPath = process.argv[1];
+  if (entryPath === undefined) {
+    return false;
+  }
+  return import.meta.url === pathToFileURL(entryPath).href;
+}
+
+function registerShutdown(server: Server, logger: Logger): void {
+  let isClosing = false;
+  const closeServer = (): void => {
+    if (isClosing) {
+      return;
+    }
+    isClosing = true;
+    server.close((error) => {
+      if (error) {
+        logger.error({ err: error }, "api server close failed");
+        process.exit(1);
+      }
+      process.exit(0);
+    });
+  };
+  process.on("SIGINT", closeServer);
+  process.on("SIGTERM", closeServer);
+}
+
+/**
+ * Parses the environment, listens on the configured port, and closes on SIGINT and SIGTERM.
+ */
+export function startServer(): void {
+  const environment = parseEnvironment(process.env);
+  const logger = createLogger(environment.logLevel);
+  const app = createApp({ environment, logger });
+  const server = app.listen(environment.apiPort, () => {
+    logger.info({ apiPort: environment.apiPort }, "api server listening");
+  });
+  server.on("error", (error: unknown) => {
+    logger.error({ err: error }, "api server failed");
+    process.exit(1);
+  });
+  registerShutdown(server, logger);
+}
+
+if (isExecutedDirectly()) {
+  startServer();
+}
