@@ -20,8 +20,8 @@ vi.mock("../../../shared/api/api-client", () => {
 
 const requestJsonMock = vi.mocked(requestJson);
 
-const ALABAMA_URL = "http://localhost:3000/api/state/Alabama";
-const MAINE_URL = "http://localhost:3000/api/state/Maine";
+const ALABAMA_NAME = "Alabama";
+const MAINE_NAME = "Maine";
 
 const populationFormatter = new Intl.NumberFormat(undefined, {
   maximumFractionDigits: 0,
@@ -111,7 +111,7 @@ function DetailSelectionControls(): ReactElement {
     <>
       <button
         onClick={(): void => {
-          statesUi.select(ALABAMA_URL);
+          statesUi.select(ALABAMA_NAME);
         }}
         type="button"
       >
@@ -119,7 +119,7 @@ function DetailSelectionControls(): ReactElement {
       </button>
       <button
         onClick={(): void => {
-          statesUi.select(MAINE_URL);
+          statesUi.select(MAINE_NAME);
         }}
         type="button"
       >
@@ -127,7 +127,7 @@ function DetailSelectionControls(): ReactElement {
       </button>
       <button
         onClick={(): void => {
-          statesUi.select("http://localhost:3000/api/state/Example");
+          statesUi.select("Example");
         }}
         type="button"
       >
@@ -185,7 +185,7 @@ describe("StateDetailPanel", () => {
     ).toBeTruthy();
   });
 
-  it("requests the first county page from the selected detail URL", async () => {
+  it("requests the first county page for the selected state name", async () => {
     requestJsonMock.mockResolvedValue(alabamaPage);
     renderPanel();
     fireEvent.click(screen.getByRole("button", { name: "Select Alabama" }));
@@ -195,7 +195,7 @@ describe("StateDetailPanel", () => {
     ).toBeTruthy();
     expect(requestJsonMock).toHaveBeenCalledWith(
       expect.objectContaining({
-        path: `${ALABAMA_URL}?page=1&pageSize=50`,
+        path: "state/Alabama?page=1&pageSize=50",
       }),
     );
   });
@@ -280,7 +280,7 @@ describe("StateDetailPanel", () => {
     expect(await screen.findByText("Loading more counties")).toBeTruthy();
     expect(requestJsonMock).toHaveBeenLastCalledWith(
       expect.objectContaining({
-        path: `${ALABAMA_URL}?page=2&pageSize=50`,
+        path: "state/Alabama?page=2&pageSize=50",
       }),
     );
     resolveNextPage(

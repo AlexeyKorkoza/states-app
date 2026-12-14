@@ -8,7 +8,6 @@ const validEnvironment = {
   DATABASE_URL: "postgresql://states:states@localhost:5432/states",
   LOG_LEVEL: "info",
   NODE_ENV: "test",
-  PUBLIC_API_URL: "https://api.example.com/v1",
 } as const;
 
 describe("parseEnvironment", () => {
@@ -23,8 +22,6 @@ describe("parseEnvironment", () => {
     expect(actual.databaseUrl).toBe(validEnvironment.DATABASE_URL);
     expect(actual.logLevel).toBe("info");
     expect(actual.nodeEnvironment).toBe("test");
-    expect(actual.publicApiUrl).toBeInstanceOf(URL);
-    expect(actual.publicApiUrl.href).toBe("https://api.example.com/v1");
   });
 
   it("rejects a missing database URL", () => {
@@ -44,18 +41,6 @@ describe("parseEnvironment", () => {
       });
     }).toThrow();
   });
-
-  it.each(["/relative", "ftp://example.com", "localhost:3000"])(
-    "rejects invalid public API URL %s",
-    (publicApiUrl: string) => {
-      expect(() => {
-        parseEnvironment({
-          ...validEnvironment,
-          PUBLIC_API_URL: publicApiUrl,
-        });
-      }).toThrow();
-    },
-  );
 
   it.each(["", "   ", "ftp://example.com", "http://localhost:5173, "])(
     "rejects invalid CORS origins %j",

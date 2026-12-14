@@ -16,7 +16,6 @@ const STATE_LIST_EXAMPLE = {
   items: [
     {
       counties: 67,
-      detail: "https://api.example.com/api/state/Alabama",
       population: 5024279,
       state: "Alabama",
     },

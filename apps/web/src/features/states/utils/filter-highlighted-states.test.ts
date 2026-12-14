@@ -4,21 +4,18 @@ import { filterHighlightedStates } from "./filter-highlighted-states";
 
 const maine = {
   counties: 16,
-  detail: "http://localhost:3000/api/state/Maine",
   population: 1362359,
   state: "Maine",
 } as const;
 
 const nevada = {
   counties: 17,
-  detail: "http://localhost:3000/api/state/Nevada",
   population: 3104614,
   state: "Nevada",
 } as const;
 
 const texas = {
   counties: 254,
-  detail: "http://localhost:3000/api/state/Texas",
   population: 29145505,
   state: "Texas",
 } as const;

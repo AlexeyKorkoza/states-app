@@ -18,7 +18,6 @@ const firstPage = {
   items: [
     {
       counties: 1,
-      detail: "http://localhost:3000/api/state/Alabama",
       population: 10,
       state: "Alabama",
     },
@@ -37,7 +36,6 @@ const lastPage = {
   items: [
     {
       counties: 1,
-      detail: "http://localhost:3000/api/state/Wyoming",
       population: 20,
       state: "Wyoming",
     },

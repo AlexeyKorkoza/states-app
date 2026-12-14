@@ -7,7 +7,7 @@ import type { StatesUiState } from "./states-ui-state";
 const initialState: StatesUiState = {
   highlightedStates: {},
   searchText: "",
-  selectedDetailUrl: null,
+  selectedStateName: null,
 };
 
 type StatesUiProviderProps = Readonly<{
@@ -21,15 +21,16 @@ type StatesUiProviderProps = Readonly<{
  */
 export function StatesUiProvider(props: StatesUiProviderProps): ReactElement {
   const [state, dispatch] = useReducer(reduceStatesUi, initialState);
+
   return (
     <StatesUiContext.Provider
       value={{
         highlightedStates: state.highlightedStates,
         searchText: state.searchText,
-        select(detailUrl: string): void {
-          dispatch({ detailUrl, type: "select" });
+        select(stateName: string): void {
+          dispatch({ stateName, type: "select" });
         },
-        selectedDetailUrl: state.selectedDetailUrl,
+        selectedStateName: state.selectedStateName,
         toggleHighlight(
           item: StatesUiState["highlightedStates"][string],
         ): void {

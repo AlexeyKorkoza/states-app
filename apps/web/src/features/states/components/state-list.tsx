@@ -53,7 +53,7 @@ export function StateList(): ReactElement {
           }}
           onSelect={statesUi.select}
           onToggleHighlight={statesUi.toggleHighlight}
-          selectedDetailUrl={statesUi.selectedDetailUrl}
+          selectedStateName={statesUi.selectedStateName}
         />
         {items.length > 0 ? (
           <div aria-hidden="true" className="h-px" ref={sentinelRef} />

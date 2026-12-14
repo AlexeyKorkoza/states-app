@@ -19,21 +19,21 @@ type CanLoadNextPageInput = Readonly<{
  */
 export class StateListService {
   /**
-   * Flattens loaded pages and keeps the first row for each detail URL.
+   * Flattens loaded pages and keeps the first row for each state name.
    * @param pages - Pages already returned by the infinite query.
    * @returns Unique state rows in first-seen order.
    */
   public flattenPages(pages: readonly StatePage[]): StateListItem[] {
-    const statesByDetail = new Map<string, StateListItem>();
+    const statesByName = new Map<string, StateListItem>();
     for (const page of pages) {
       for (const item of page.items) {
-        if (!statesByDetail.has(item.detail)) {
-          statesByDetail.set(item.detail, item);
+        if (!statesByName.has(item.state)) {
+          statesByName.set(item.state, item);
         }
       }
     }
 
-    return [...statesByDetail.values()];
+    return [...statesByName.values()];
   }
 
   /**

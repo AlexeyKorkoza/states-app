@@ -22,7 +22,6 @@ const pagination = {
 
 const alabama = {
   counties: 67,
-  detail: "http://localhost:3000/api/state/Alabama",
   population: 5024279,
   state: "Alabama",
 };
@@ -59,9 +58,11 @@ describe("fetchStatePage", () => {
     await expect(fetchStatePage(1)).rejects.toThrow();
   });
 
-  it("rejects a malformed detail URL", async () => {
+  it("rejects a state row that includes a detail URL", async () => {
     requestJsonMock.mockResolvedValue({
-      items: [{ ...alabama, detail: "not-a-url" }],
+      items: [
+        { ...alabama, detail: "http://localhost:3000/api/state/Alabama" },
+      ],
       pagination,
     });
 

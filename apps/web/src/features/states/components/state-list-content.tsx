@@ -20,9 +20,9 @@ type StateListContentProps = Readonly<{
   items: readonly StateListItem[];
   onRetry: () => void;
   onRetryNextPage: () => void;
-  onSelect: (detailUrl: string) => void;
+  onSelect: (stateName: string) => void;
   onToggleHighlight: (item: StateListItem) => void;
-  selectedDetailUrl: string | null;
+  selectedStateName: string | null;
 }>;
 
 /**
@@ -53,7 +53,7 @@ export function StateListContent(props: StateListContentProps): ReactElement {
         items={props.items}
         onSelect={props.onSelect}
         onToggleHighlight={props.onToggleHighlight}
-        selectedDetailUrl={props.selectedDetailUrl}
+        selectedStateName={props.selectedStateName}
       />
       <StateListNextPageStatus
         hasError={props.hasNextPageError}

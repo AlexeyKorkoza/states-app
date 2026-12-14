@@ -21,7 +21,7 @@ type StateDetailContentProps = Readonly<{
   isPending: boolean;
   onRetry: () => void;
   onRetryNextPage: () => void;
-  selectedDetailUrl: string | null;
+  selectedStateName: string | null;
   summary: StateDetailPage | undefined;
 }>;
 
@@ -33,7 +33,7 @@ type StateDetailContentProps = Readonly<{
 export function StateDetailContent(
   props: StateDetailContentProps,
 ): ReactElement {
-  if (props.selectedDetailUrl === null) {
+  if (props.selectedStateName === null) {
     return <StateDetailPrompt />;
   }
   if (props.isPending) {

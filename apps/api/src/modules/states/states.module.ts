@@ -8,19 +8,18 @@ import { StatesService } from "./services/states.service.ts";
 
 type StatesModuleDependencies = Readonly<{
   dataSource: DataSource;
-  publicApiUrl: URL;
 }>;
 
 /**
  * Wires the state repository, service, controller, and router.
- * @param dependencies - Database connection and the public API base URL.
+ * @param dependencies - Database connection.
  * @returns The state HTTP router.
  */
 export function createStatesModule(
   dependencies: StatesModuleDependencies,
 ): Router {
   const repository = new TypeormStatesRepository(dependencies.dataSource);
-  const service = new StatesService(repository, dependencies.publicApiUrl);
+  const service = new StatesService(repository);
   const controller = new StatesController(service);
   return createStatesRouter(controller);
 }

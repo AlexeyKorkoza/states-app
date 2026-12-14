@@ -18,7 +18,6 @@ const countyListItemSchema = z.strictObject({
 
 const stateListItemSchema = z.strictObject({
   counties: nonNegativeIntegerSchema,
-  detail: z.url(),
   population: nonNegativeIntegerSchema,
   state: z.string().min(1),
 });

@@ -14,7 +14,7 @@ const stateDetailService = new StateDetailService();
  */
 export function StateDetailPanel(): ReactElement {
   const statesUi = useStatesUi();
-  const query = useInfiniteStateDetailQuery(statesUi.selectedDetailUrl);
+  const query = useInfiniteStateDetailQuery(statesUi.selectedStateName);
   const pages = query.data?.pages ?? [];
   const summary = pages[0];
 
@@ -37,7 +37,7 @@ export function StateDetailPanel(): ReactElement {
         onRetryNextPage={(): void => {
           void query.fetchNextPage();
         }}
-        selectedDetailUrl={statesUi.selectedDetailUrl}
+        selectedStateName={statesUi.selectedStateName}
         summary={summary}
       />
     </section>

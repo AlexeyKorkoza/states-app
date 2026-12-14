@@ -47,7 +47,6 @@ export function createApp(dependencies: CreateAppDependencies): Express {
     API_ROUTE_PREFIX,
     createStatesModule({
       dataSource: dependencies.dataSource,
-      publicApiUrl: dependencies.environment.publicApiUrl,
     }),
   );
   app.use(createSwaggerRouter(createOpenApiDocument()));

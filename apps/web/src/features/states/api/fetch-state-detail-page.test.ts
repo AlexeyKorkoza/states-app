@@ -11,7 +11,7 @@ vi.mock("../../../shared/api/api-client", () => {
 
 const requestJsonMock = vi.mocked(requestJson);
 
-const DETAIL_URL = "http://localhost:3000/api/state/New%20York";
+const STATE_NAME = "New York";
 
 const pagination = {
   hasNextPage: true,
@@ -37,14 +37,14 @@ describe("fetchStateDetailPage", () => {
     requestJsonMock.mockReset();
   });
 
-  it("loads the page from the supplied detail URL", async () => {
+  it("loads the page for the supplied state name", async () => {
     requestJsonMock.mockResolvedValue(detailPage);
 
-    const actual = await fetchStateDetailPage(DETAIL_URL, 2);
+    const actual = await fetchStateDetailPage(STATE_NAME, 2);
 
     expect(actual).toEqual(detailPage);
     expect(requestJsonMock).toHaveBeenCalledWith({
-      path: `${DETAIL_URL}?page=2&pageSize=50`,
+      path: "state/New%20York?page=2&pageSize=50",
     });
   });
 
@@ -53,7 +53,7 @@ describe("fetchStateDetailPage", () => {
     expect(removedPagination.page).toBe(1);
     requestJsonMock.mockResolvedValue(withoutPagination);
 
-    await expect(fetchStateDetailPage(DETAIL_URL, 1)).rejects.toThrow();
+    await expect(fetchStateDetailPage(STATE_NAME, 1)).rejects.toThrow();
   });
 
   it("rejects an unsafe county population aggregate", async () => {
@@ -62,7 +62,7 @@ describe("fetchStateDetailPage", () => {
       countyPopulation: Number.MAX_SAFE_INTEGER + 1,
     });
 
-    await expect(fetchStateDetailPage(DETAIL_URL, 1)).rejects.toThrow();
+    await expect(fetchStateDetailPage(STATE_NAME, 1)).rejects.toThrow();
   });
 
   it("rejects an invalid county item", async () => {
@@ -71,6 +71,6 @@ describe("fetchStateDetailPage", () => {
       items: [{ name: "", population: -1 }],
     });
 
-    await expect(fetchStateDetailPage(DETAIL_URL, 1)).rejects.toThrow();
+    await expect(fetchStateDetailPage(STATE_NAME, 1)).rejects.toThrow();
   });
 });
