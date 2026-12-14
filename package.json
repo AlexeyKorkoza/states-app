@@ -12,7 +12,7 @@
     "typecheck": "pnpm --fail-if-no-match --filter web typecheck && pnpm --fail-if-no-match --filter api typecheck",
     "test": "pnpm --fail-if-no-match --filter web test && pnpm --fail-if-no-match --filter api test",
     "build": "pnpm --fail-if-no-match --filter web build && pnpm --fail-if-no-match --filter api build",
-    "start": "pnpm --filter api start",
+    "start": "pnpm --parallel --fail-if-no-match --filter api --filter web start",
     "prepare": "husky"
   },
   "devDependencies": {
