@@ -757,19 +757,30 @@ git commit -m "feat(web): add state selection and highlighting"
 
 - Create: `apps/web/src/features/states/components/state-row.tsx`
 - Create: `apps/web/src/features/states/components/state-list.tsx`
+- Create: `apps/web/src/features/states/components/state-list-content.tsx`
+- Create: `apps/web/src/features/states/components/state-list-rows.tsx`
+- Create: `apps/web/src/features/states/components/state-list-skeleton.tsx`
+- Create: `apps/web/src/features/states/components/state-list-empty.tsx`
+- Create: `apps/web/src/features/states/components/state-list-load-error.tsx`
+- Create: `apps/web/src/features/states/components/state-list-next-page-status.tsx`
 - Create: `apps/web/src/features/states/components/highlighted-state-list.tsx`
 - Create: `apps/web/src/features/states/components/state-search.tsx`
 - Create: `apps/web/src/features/states/hooks/use-exclusive-click.ts`
+- Create: `apps/web/src/features/states/services/state-list.service.ts`
 - Create: `apps/web/src/shared/hooks/use-infinite-scroll-trigger.ts`
 - Test: `apps/web/src/features/states/hooks/use-exclusive-click.test.ts`
+- Test: `apps/web/src/features/states/services/state-list.service.test.ts`
 - Test: `apps/web/src/features/states/components/state-list.test.tsx`
 - Test: `apps/web/src/features/states/components/highlighted-state-list.test.tsx`
 
 **Interfaces:**
 
+- Consumes `GET /states?page={page}&pageSize=20` through `useInfiniteStatesQuery` and `fetchStatePage`.
+- Consumes the absolute `detail` URL from each list item for `prefetchStateDetail`.
+- Produces `StateListService.flattenPages(pages)`, `readErrorMessage(error)`, and `canLoadNextPage(input)`.
 - Produces a reusable state row with click, double-click, Enter, Space, focus, and hover behavior.
-- Produces paginated List #1.
-- Produces filtered highlighted-only List #2.
+- Produces paginated List #1 from API pages, flattened by `detail` URL.
+- Produces filtered highlighted-only List #2 with no extra API search requests.
 - Produces a reusable intersection-based next-page trigger.
 
 - [ ] **Step 1: Write failing exclusive-click tests**
@@ -780,35 +791,49 @@ Use fake timers to prove one click selects after the configured delay and a seco
 
 Clean up timers on unmount and avoid stale callbacks. Keyboard actions execute immediately and do not depend on click timing.
 
-- [ ] **Step 3: Write failing List #1 tests**
+- [ ] **Step 3: Write failing List #1 service tests**
 
-Verify loaded states, bounded scroll semantics, loading skeleton, empty response, retryable initial error, next-page loading, incremental error preservation, selected state, highlight indicator, keyboard behavior, and prefetch on focus/hover.
+Cover unique flattening by `detail` URL, empty pages, query error messages, and when the next page must not load.
 
-- [ ] **Step 4: Implement List #1**
+- [ ] **Step 4: Implement the list service**
 
-Flatten unique infinite-query pages by detail URL. Use the shared infinite-scroll trigger and retain all previously loaded rows.
+Keep page flattening, error-message mapping, and next-page eligibility out of React components.
 
-- [ ] **Step 5: Write failing List #2 tests**
+- [ ] **Step 5: Write failing List #1 tests against the live API client**
 
-Verify highlighted-only content, immediate synchronization, search isolation from List #1, no-highlight empty state, no-match empty state, selection, and unhighlight removal.
+Register Mock Service Worker handlers for `GET http://localhost:3000/api/states`. Do not mock `fetchStatePage`, `useInfiniteStatesQuery`, or `prefetchStateDetail`.
 
-- [ ] **Step 6: Implement List #2 and search**
+Verify:
+
+- The first request is `GET /states?page=1&pageSize=20`.
+- Loaded rows, bounded scroll semantics, loading skeleton, empty `items`, retryable initial `500` envelope, next-page `GET /states?page=2&pageSize=20`, incremental error preservation, selected state, highlight indicator, keyboard behavior, and prefetch on focus/hover.
+- Prefetch uses the item `detail` URL as the request URL, not a client-constructed path.
+
+- [ ] **Step 6: Implement List #1**
+
+Keep `StateList` as the query, scroll, and sentinel container. Split skeleton, empty, initial error, rows, and next-page status into their own components. Flatten unique infinite-query pages through `StateListService`. Retain all previously loaded rows when a later page fails.
+
+- [ ] **Step 7: Write failing List #2 tests**
+
+Keep List #1 on the MSW-backed `/states` contract. Verify highlighted-only content, immediate synchronization, search isolation from List #1, no extra search request after typing, no-highlight empty state, no-match empty state, selection, and unhighlight removal.
+
+- [ ] **Step 8: Implement List #2 and search**
 
 Render the locally filtered highlight collection. Do not issue search requests to the API.
 
-- [ ] **Step 7: Verify list behavior**
+- [ ] **Step 9: Verify list behavior**
 
 Run:
 
 ```bash
-pnpm --filter web test -- use-exclusive-click.test.ts state-list.test.tsx highlighted-state-list.test.tsx
+pnpm --filter web test -- use-exclusive-click.test.ts state-list.service.test.ts state-list.test.tsx highlighted-state-list.test.tsx
 pnpm --filter web lint
 pnpm --filter web typecheck
 ```
 
 Expected: PASS.
 
-- [ ] **Step 8: Commit state lists**
+- [ ] **Step 10: Commit state lists**
 
 ```bash
 git add apps/web/src/features/states apps/web/src/shared/hooks
@@ -830,6 +855,8 @@ git commit -m "feat(web): add interactive state lists"
 
 **Interfaces:**
 
+- Consumes the selected state's absolute `detail` URL through `useInfiniteStateDetailQuery` and `fetchStateDetailPage`.
+- Consumes `GET {detail}?page={page}&pageSize=50` against Mock Service Worker. Do not mock the fetcher or query hook.
 - Produces locale-aware population formatting.
 - Produces a sticky state summary and independently scrolling county list.
 - Produces accessible match/mismatch status.
@@ -844,7 +871,7 @@ Use `Intl.NumberFormat` through one shared utility.
 
 - [ ] **Step 3: Write failing detail-panel tests**
 
-Verify unselected prompt, initial skeleton, state name, state population, county count, whole-state county total, matching status, mismatching status, county rows, next-page loading, incremental retry, initial retry, and stale-selection protection.
+Register MSW handlers for the selected item's `detail` URL. Verify unselected prompt, initial skeleton, state name, state population, county count, whole-state county total, matching status, mismatching status, county rows, next-page loading, incremental retry, initial retry, and stale-selection protection. The first county request must be `GET {detail}?page=1&pageSize=50`.
 
 - [ ] **Step 4: Implement summary and match status**
 

@@ -1,10 +1,15 @@
-import { http, HttpResponse } from "msw";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { server } from "../../../shared/test/test-server";
+import { requestJson } from "../../../shared/api/api-client";
 import { fetchStatePage } from "./fetch-state-page";
 
-const STATES_URL = "http://localhost:3000/api/states";
+vi.mock("../../../shared/api/api-client", () => {
+  return {
+    requestJson: vi.fn(),
+  };
+});
+
+const requestJsonMock = vi.mocked(requestJson);
 
 const pagination = {
   hasNextPage: false,
@@ -13,64 +18,52 @@ const pagination = {
   pageSize: 20,
   totalItems: 1,
   totalPages: 1,
-} as const;
+};
 
 const alabama = {
   counties: 67,
   detail: "http://localhost:3000/api/state/Alabama",
   population: 5024279,
   state: "Alabama",
-} as const;
+};
 
 describe("fetchStatePage", () => {
+  beforeEach(() => {
+    requestJsonMock.mockReset();
+  });
+
   it("returns a validated state page", async () => {
-    server.use(
-      http.get(STATES_URL, ({ request }) => {
-        const url = new URL(request.url);
-        expect(url.searchParams.get("page")).toBe("1");
-        expect(url.searchParams.get("pageSize")).toBe("20");
-        return HttpResponse.json({ items: [alabama], pagination });
-      }),
-    );
+    requestJsonMock.mockResolvedValue({ items: [alabama], pagination });
 
     const actual = await fetchStatePage(1);
 
     expect(actual.items).toEqual([alabama]);
     expect(actual.pagination).toEqual(pagination);
+    expect(requestJsonMock).toHaveBeenCalledWith({
+      path: "states?page=1&pageSize=20",
+    });
   });
 
   it("rejects a page that is missing pagination metadata", async () => {
-    server.use(
-      http.get(STATES_URL, () => {
-        return HttpResponse.json({ items: [alabama] });
-      }),
-    );
+    requestJsonMock.mockResolvedValue({ items: [alabama] });
 
     await expect(fetchStatePage(1)).rejects.toThrow();
   });
 
   it("rejects an unsafe population aggregate", async () => {
-    server.use(
-      http.get(STATES_URL, () => {
-        return HttpResponse.json({
-          items: [{ ...alabama, population: Number.MAX_SAFE_INTEGER + 1 }],
-          pagination,
-        });
-      }),
-    );
+    requestJsonMock.mockResolvedValue({
+      items: [{ ...alabama, population: Number.MAX_SAFE_INTEGER + 1 }],
+      pagination,
+    });
 
     await expect(fetchStatePage(1)).rejects.toThrow();
   });
 
   it("rejects a malformed detail URL", async () => {
-    server.use(
-      http.get(STATES_URL, () => {
-        return HttpResponse.json({
-          items: [{ ...alabama, detail: "not-a-url" }],
-          pagination,
-        });
-      }),
-    );
+    requestJsonMock.mockResolvedValue({
+      items: [{ ...alabama, detail: "not-a-url" }],
+      pagination,
+    });
 
     await expect(fetchStatePage(1)).rejects.toThrow();
   });

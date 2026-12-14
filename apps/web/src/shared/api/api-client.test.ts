@@ -1,11 +1,24 @@
-import { http, HttpResponse } from "msw";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { server } from "../test/test-server";
 import { requestJson } from "./api-client";
 import { ApiError } from "./api-error";
 
 const STATES_URL = "http://localhost:3000/api/states";
+
+type FetchResponseInput = Readonly<{
+  body: string;
+  status?: number;
+}>;
+
+function createFetchResponse(input: FetchResponseInput): Response {
+  return {
+    ok: (input.status ?? 200) >= 200 && (input.status ?? 200) < 300,
+    status: input.status ?? 200,
+    text: async (): Promise<string> => {
+      return input.body;
+    },
+  } as Response;
+}
 
 async function captureError(pending: Promise<unknown>): Promise<unknown> {
   try {
@@ -17,22 +30,30 @@ async function captureError(pending: Promise<unknown>): Promise<unknown> {
 }
 
 describe("requestJson", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
   it("returns a JSON object from a successful GET resolved against the API base URL", async () => {
-    server.use(
-      http.get(STATES_URL, ({ request }) => {
-        return HttpResponse.json({
-          method: request.method,
-          url: request.url,
-        });
-      }),
-    );
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+
+      return createFetchResponse({
+        body: JSON.stringify({ method: "GET", url }),
+      });
+    });
+    vi.stubGlobal("fetch", fetchMock);
 
     const actual = await requestJson({ path: "states?page=1" });
 
     expect(actual).toEqual({
       method: "GET",
-      url: "http://localhost:3000/api/states?page=1",
+      url: `${STATES_URL}?page=1`,
     });
+    expect(fetchMock).toHaveBeenCalledWith(
+      new URL(`${STATES_URL}?page=1`),
+      expect.objectContaining({ method: "GET" }),
+    );
   });
 
   it.each([
@@ -43,9 +64,10 @@ describe("requestJson", () => {
   ])(
     "returns a JSON %s success body without schema validation",
     async (_label, body) => {
-      server.use(
-        http.get(STATES_URL, () => {
-          return HttpResponse.json(body);
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async () => {
+          return createFetchResponse({ body: JSON.stringify(body) });
         }),
       );
 
@@ -59,9 +81,10 @@ describe("requestJson", () => {
       message: "State not found",
       requestId: "req-200",
     };
-    server.use(
-      http.get(STATES_URL, () => {
-        return HttpResponse.json(body);
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        return createFetchResponse({ body: JSON.stringify(body) });
       }),
     );
 
@@ -69,12 +92,10 @@ describe("requestJson", () => {
   });
 
   it("throws a transport error when the response body is not JSON", async () => {
-    server.use(
-      http.get(STATES_URL, () => {
-        return new HttpResponse("not-json", {
-          headers: { "Content-Type": "text/plain" },
-          status: 502,
-        });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        return createFetchResponse({ body: "not-json", status: 502 });
       }),
     );
 
@@ -92,9 +113,13 @@ describe("requestJson", () => {
   ] as const)(
     "throws ApiError for %s responses",
     async (code, status, message, requestId) => {
-      server.use(
-        http.get(STATES_URL, () => {
-          return HttpResponse.json({ code, message, requestId }, { status });
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async () => {
+          return createFetchResponse({
+            body: JSON.stringify({ code, message, requestId }),
+            status,
+          });
         }),
       );
 
@@ -106,9 +131,13 @@ describe("requestJson", () => {
   );
 
   it("throws a transport error when a non-2xx JSON body is not the error envelope", async () => {
-    server.use(
-      http.get(STATES_URL, () => {
-        return HttpResponse.json({ error: "nope" }, { status: 500 });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        return createFetchResponse({
+          body: JSON.stringify({ error: "nope" }),
+          status: 500,
+        });
       }),
     );
 
@@ -119,9 +148,16 @@ describe("requestJson", () => {
   });
 
   it("rejects an aborted request with the abort error", async () => {
-    server.use(
-      http.get(STATES_URL, () => {
-        return HttpResponse.json({ ok: true });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
+        if (init?.signal?.aborted === true) {
+          const abortError = new Error("The operation was aborted.");
+          abortError.name = "AbortError";
+          throw abortError;
+        }
+
+        return createFetchResponse({ body: JSON.stringify({ ok: true }) });
       }),
     );
     const controller = new AbortController();
