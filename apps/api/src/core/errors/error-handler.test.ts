@@ -63,6 +63,16 @@ function createFailingApp(): Express {
   app.get("/unexpected", (_request, _response, next) => {
     next(new Error(LEAKED_UNEXPECTED_TEXT));
   });
+  app.get("/database-down", (_request, _response, next) => {
+    const error = new Error(`connect ECONNREFUSED ${LEAKED_UNEXPECTED_TEXT}`);
+    error.name = "CannotExecuteNotConnectedError";
+    next(error);
+  });
+  app.get("/query-bug", (_request, _response, next) => {
+    const error = new Error(LEAKED_UNEXPECTED_TEXT);
+    Object.assign(error, { code: "42601" });
+    next(error);
+  });
   app.use(createErrorHandler());
   return app;
 }
@@ -204,6 +214,34 @@ describe("createErrorHandler", () => {
         message: "Request validation failed",
         requestId: "request-zod",
         status: 400,
+      });
+    });
+  });
+
+  it("maps a disconnected database to service unavailable", async () => {
+    await withServer(async (baseUrl) => {
+      const actual = await requestError(baseUrl, "/database-down", {
+        [REQUEST_ID_HEADER]: "request-503",
+      });
+      expectSafeEnvelope(actual, {
+        code: "SERVICE_UNAVAILABLE",
+        message: "Service temporarily unavailable",
+        requestId: "request-503",
+        status: 503,
+      });
+    });
+  });
+
+  it("keeps ordinary query failures as unexpected errors", async () => {
+    await withServer(async (baseUrl) => {
+      const actual = await requestError(baseUrl, "/query-bug", {
+        [REQUEST_ID_HEADER]: "request-42601",
+      });
+      expectSafeEnvelope(actual, {
+        code: "INTERNAL_ERROR",
+        message: "Unexpected error",
+        requestId: "request-42601",
+        status: 500,
       });
     });
   });

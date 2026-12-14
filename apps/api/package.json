@@ -11,16 +11,19 @@
     "db:migrate": "pnpm run build && node --env-file-if-exists=.env ./node_modules/typeorm/cli.js migration:run -d dist/database/data-source.js",
     "db:revert": "pnpm run build && node --env-file-if-exists=.env ./node_modules/typeorm/cli.js migration:revert -d dist/database/data-source.js",
     "lint": "eslint --max-warnings=0 .",
+    "start": "nodemon --legacy-watch --watch src --ext ts --exec \"pnpm run build && node dist/main.js\"",
     "test": "vitest run",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
+    "@asteasolutions/zod-to-openapi": "^9.2.0",
     "cors": "^2.8.6",
     "express": "^5.3.0",
     "express-rate-limit": "^8.7.6",
     "helmet": "^9.0.0",
     "pg": "^8.23.1",
     "pino": "^10.4.0",
+    "swagger-ui-express": "^5.0.1",
     "typeorm": "^1.1.4",
     "typeorm-extension": "^4.8.0",
     "zod": "^4.6.7"
@@ -29,6 +32,8 @@
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
+    "@types/swagger-ui-express": "^4.1.8",
+    "nodemon": "^3.1.14",
     "typescript": "6.0.3",
     "vitest": "^5.1.2"
   }

@@ -1,9 +1,7 @@
 import { AppError } from "../../../core/errors/app-error.ts";
-import type { PaginationInput } from "../models/pagination-input.ts";
-import type { PaginationMetadata } from "../models/pagination-metadata.ts";
-
-const DEFAULT_PAGE = 1;
-const MAXIMUM_PAGE_SIZE = 100;
+import { PAGINATION_LIMITS } from "../constants/pagination-limits.ts";
+import type { PaginationInputDto } from "../dtos/pagination-input.dto.ts";
+import type { PaginationMetadataDto } from "../dtos/pagination-metadata.dto.ts";
 
 /**
  * Calculates pagination metadata from a page request and a known total.
@@ -11,9 +9,9 @@ const MAXIMUM_PAGE_SIZE = 100;
  * @returns Page metadata including next and previous flags.
  */
 export function calculatePagination(
-  input: PaginationInput,
-): PaginationMetadata {
-  const page = input.page ?? DEFAULT_PAGE;
+  input: PaginationInputDto,
+): PaginationMetadataDto {
+  const page = input.page ?? PAGINATION_LIMITS.defaultPage;
   const pageSize = input.pageSize ?? input.defaultPageSize;
   if (!Number.isSafeInteger(page) || page < 1) {
     throw new AppError({
@@ -26,7 +24,7 @@ export function calculatePagination(
   if (
     !Number.isSafeInteger(pageSize) ||
     pageSize < 1 ||
-    pageSize > MAXIMUM_PAGE_SIZE
+    pageSize > PAGINATION_LIMITS.maximumPageSize
   ) {
     throw new AppError({
       code: "VALIDATION_ERROR",
