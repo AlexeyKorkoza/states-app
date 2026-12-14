@@ -1,4 +1,3 @@
-import { API_ROUTE_PREFIX } from "../../../core/constants/constants.ts";
 import { AppError } from "../../../core/errors/app-error.ts";
 import { PAGINATION_LIMITS } from "../constants/pagination-limits.ts";
 import type { CountyListItemDto } from "../dtos/county-list-item.dto.ts";
@@ -40,23 +39,9 @@ function convertNonNegativeSafeInteger(value: number | string): number {
   return parsed;
 }
 
-function buildStateDetailUrl(publicApiUrl: URL, stateName: string): string {
-  const baseHref = publicApiUrl.href.endsWith("/")
-    ? publicApiUrl.href
-    : `${publicApiUrl.href}/`;
-  return new URL(
-    `${API_ROUTE_PREFIX.slice(1)}/state/${encodeURIComponent(stateName)}`,
-    baseHref,
-  ).toString();
-}
-
-function mapStateListItem(
-  publicApiUrl: URL,
-  item: StateListRow,
-): StateListItemDto {
+function mapStateListItem(item: StateListRow): StateListItemDto {
   return {
     counties: convertNonNegativeSafeInteger(item.countyCount),
-    detail: buildStateDetailUrl(publicApiUrl, item.name),
     population: convertNonNegativeSafeInteger(item.population),
     state: item.name,
   };
@@ -76,15 +61,11 @@ export class StatesService {
   /**
    * Creates a state service.
    * @param repository - State read port.
-   * @param publicApiUrl - Absolute public API base, including any path prefix.
    */
-  public constructor(
-    private readonly repository: StatesRepository,
-    private readonly publicApiUrl: URL,
-  ) {}
+  public constructor(private readonly repository: StatesRepository) {}
 
   /**
-   * Returns one page of states with absolute detail URLs.
+   * Returns one page of states.
    * @param input - Optional page and page size. The default page size is 20.
    * @returns The state page and its pagination metadata.
    */
@@ -101,9 +82,7 @@ export class StatesService {
     });
     const totalItems = convertNonNegativeSafeInteger(result.totalItems);
     return {
-      items: result.items.map((item: StateListRow) => {
-        return mapStateListItem(this.publicApiUrl, item);
-      }),
+      items: result.items.map(mapStateListItem),
       pagination: calculatePagination({
         defaultPageSize: PAGINATION_LIMITS.defaultStatePageSize,
         page: requested.page,

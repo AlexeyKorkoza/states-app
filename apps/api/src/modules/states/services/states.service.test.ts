@@ -6,11 +6,10 @@ import type { ListStatesResult } from "../types/list-states-result.ts";
 import type { StateDetailRecord } from "../types/state-detail-record.ts";
 import { StatesService } from "./states.service.ts";
 
-const PUBLIC_API_URL = new URL("https://api.example.com/v1");
 const UNSAFE_INTEGER = "9007199254740993";
 
 function createService(repository: StatesRepository): StatesService {
-  return new StatesService(repository, PUBLIC_API_URL);
+  return new StatesService(repository);
 }
 
 function createRepository(overrides: {
@@ -46,7 +45,7 @@ async function readRejectedAppError(
 }
 
 describe("StatesService", () => {
-  it("maps a state page in repository order with absolute detail URLs", async () => {
+  it("maps a state page in repository order", async () => {
     const listStates = vi.fn(() => {
       const result: ListStatesResult = {
         items: [
@@ -70,13 +69,11 @@ describe("StatesService", () => {
       items: [
         {
           counties: 3,
-          detail: "https://api.example.com/v1/api/state/New%20York",
           population: 100,
           state: "New York",
         },
         {
           counties: 0,
-          detail: "https://api.example.com/v1/api/state/Alaska",
           population: 5,
           state: "Alaska",
         },

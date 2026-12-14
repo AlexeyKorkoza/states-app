@@ -6,31 +6,29 @@ import type { StatesUiState } from "./states-ui-state";
 const initialState: StatesUiState = {
   highlightedStates: {},
   searchText: "",
-  selectedDetailUrl: null,
+  selectedStateName: null,
 };
 
 const maine = {
   counties: 16,
-  detail: "http://localhost:3000/api/state/Maine",
   population: 1362359,
   state: "Maine",
 } as const;
 
 const nevada = {
   counties: 17,
-  detail: "http://localhost:3000/api/state/Nevada",
   population: 3104614,
   state: "Nevada",
 } as const;
 
 describe("reduceStatesUi", () => {
-  it("selects a state by its detail URL", () => {
+  it("selects a state by its name", () => {
     const actual = reduceStatesUi(initialState, {
-      detailUrl: maine.detail,
+      stateName: maine.state,
       type: "select",
     });
 
-    expect(actual.selectedDetailUrl).toBe(maine.detail);
+    expect(actual.selectedStateName).toBe(maine.state);
     expect(actual.highlightedStates).toEqual({});
   });
 
@@ -44,10 +42,10 @@ describe("reduceStatesUi", () => {
       type: "toggle-highlight",
     });
 
-    expect(highlighted.highlightedStates).toEqual({ [maine.detail]: maine });
+    expect(highlighted.highlightedStates).toEqual({ [maine.state]: maine });
     expect(highlightedAgain.highlightedStates).toEqual({
-      [maine.detail]: maine,
-      [nevada.detail]: nevada,
+      [maine.state]: maine,
+      [nevada.state]: nevada,
     });
   });
 
@@ -64,7 +62,7 @@ describe("reduceStatesUi", () => {
 
   it("removes a highlight without clearing the current selection", () => {
     const selected = reduceStatesUi(initialState, {
-      detailUrl: maine.detail,
+      stateName: maine.state,
       type: "select",
     });
     const highlighted = reduceStatesUi(selected, {
@@ -77,7 +75,7 @@ describe("reduceStatesUi", () => {
     });
 
     expect(actual.highlightedStates).toEqual({});
-    expect(actual.selectedDetailUrl).toBe(maine.detail);
+    expect(actual.selectedStateName).toBe(maine.state);
   });
 
   it("updates the List #2 search text", () => {
@@ -87,7 +85,7 @@ describe("reduceStatesUi", () => {
     });
 
     expect(actual.searchText).toBe("ne");
-    expect(actual.selectedDetailUrl).toBeNull();
+    expect(actual.selectedStateName).toBeNull();
     expect(actual.highlightedStates).toEqual({});
   });
 });

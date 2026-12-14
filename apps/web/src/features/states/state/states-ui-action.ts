@@ -6,6 +6,6 @@ type StateListItem = StatesUiState["highlightedStates"][string];
  * Actions shared by both state lists.
  */
 export type StatesUiAction =
-  | Readonly<{ detailUrl: string; type: "select" }>
+  | Readonly<{ stateName: string; type: "select" }>
   | Readonly<{ state: StateListItem; type: "toggle-highlight" }>
   | Readonly<{ searchText: string; type: "update-search" }>;

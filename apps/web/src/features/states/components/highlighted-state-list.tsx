@@ -25,12 +25,12 @@ export function HighlightedStateList(): ReactElement {
       <ul>
         {visibleStates.map((item) => {
           return (
-            <li key={item.detail}>
+            <li key={item.state}>
               <StateRow
                 isHighlighted
-                isSelected={statesUi.selectedDetailUrl === item.detail}
+                isSelected={statesUi.selectedStateName === item.state}
                 onSelect={(): void => {
-                  statesUi.select(item.detail);
+                  statesUi.select(item.state);
                 }}
                 onToggleHighlight={(): void => {
                   statesUi.toggleHighlight(item);

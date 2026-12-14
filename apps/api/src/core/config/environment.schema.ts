@@ -50,15 +50,6 @@ function isAbsoluteHttpOriginUrl(url: URL): boolean {
 
 const databaseUrlSchema = z.string().refine(isDatabaseUrl);
 
-const publicApiUrlSchema = z.string().transform((value, context) => {
-  const url = readUrl(value);
-  if (url === undefined || !isHttpProtocol(url.protocol)) {
-    context.addIssue("Invalid public API URL");
-    return z.NEVER;
-  }
-  return url;
-});
-
 const allowedOriginsSchema = z.string().transform((value, context) => {
   const origins: string[] = [];
   for (const entry of value.split(",")) {
@@ -93,7 +84,6 @@ export const environmentSchema = z
     DATABASE_URL: databaseUrlSchema,
     LOG_LEVEL: z.enum(LOG_LEVELS),
     NODE_ENV: z.enum(NODE_ENVIRONMENTS),
-    PUBLIC_API_URL: publicApiUrlSchema,
   })
   .transform((value) => {
     return {
@@ -102,6 +92,5 @@ export const environmentSchema = z
       databaseUrl: value.DATABASE_URL,
       logLevel: value.LOG_LEVEL,
       nodeEnvironment: value.NODE_ENV,
-      publicApiUrl: value.PUBLIC_API_URL,
     };
   });

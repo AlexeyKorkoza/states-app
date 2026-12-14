@@ -9,9 +9,9 @@ type StateListItem = z.infer<typeof stateListItemSchema>;
 type StateListRowsProps = Readonly<{
   highlightedStates: Readonly<Record<string, StateListItem>>;
   items: readonly StateListItem[];
-  onSelect: (detailUrl: string) => void;
+  onSelect: (stateName: string) => void;
   onToggleHighlight: (item: StateListItem) => void;
-  selectedDetailUrl: string | null;
+  selectedStateName: string | null;
 }>;
 
 /**
@@ -24,15 +24,12 @@ export function StateListRows(props: StateListRowsProps): ReactElement {
     <ul>
       {props.items.map((item) => {
         return (
-          <li key={item.detail}>
+          <li key={item.state}>
             <StateRow
-              isHighlighted={Object.hasOwn(
-                props.highlightedStates,
-                item.detail,
-              )}
-              isSelected={props.selectedDetailUrl === item.detail}
+              isHighlighted={Object.hasOwn(props.highlightedStates, item.state)}
+              isSelected={props.selectedStateName === item.state}
               onSelect={(): void => {
-                props.onSelect(item.detail);
+                props.onSelect(item.state);
               }}
               onToggleHighlight={(): void => {
                 props.onToggleHighlight(item);

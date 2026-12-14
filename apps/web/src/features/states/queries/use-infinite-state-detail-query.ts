@@ -11,25 +11,31 @@ function selectNextCountyPage(lastPage: StateDetailPage): number | undefined {
   if (!lastPage.pagination.hasNextPage) {
     return undefined;
   }
+
   return lastPage.pagination.page + 1;
 }
 
 /**
- * Loads county pages for one state detail URL.
- * A changed detail URL does not keep the previous state's data visible.
- * @param detailUrl - Absolute detail URL from the selected state.
+ * Loads county pages for one state name.
+ * A missing name does not request data. A changed name does not keep the previous state visible.
+ * @param stateName - Name of the selected state, or null when nothing is selected.
  * @returns The infinite query for that state's counties.
  */
-export function useInfiniteStateDetailQuery(detailUrl: string) {
+export function useInfiniteStateDetailQuery(stateName: string | null) {
   return useInfiniteQuery({
+    enabled: stateName !== null,
     getNextPageParam: selectNextCountyPage,
     initialPageParam: 1,
     placeholderData: () => {
       return undefined;
     },
     queryFn: ({ pageParam, signal }) => {
-      return fetchStateDetailPage(detailUrl, pageParam, signal);
+      if (stateName === null) {
+        throw new Error("A state name is required");
+      }
+
+      return fetchStateDetailPage(stateName, pageParam, signal);
     },
-    queryKey: ["state-detail", detailUrl, { pageSize: COUNTY_PAGE_SIZE }],
+    queryKey: ["state-detail", stateName, { pageSize: COUNTY_PAGE_SIZE }],
   });
 }

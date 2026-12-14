@@ -5,14 +5,15 @@ type StateListItem = StatesUiState["highlightedStates"][string];
 
 function removeHighlight(
   state: StatesUiState,
-  detailUrl: string,
+  stateName: string,
 ): StatesUiState {
   const highlightedStates: Record<string, StateListItem> = {};
-  for (const [url, item] of Object.entries(state.highlightedStates)) {
-    if (url !== detailUrl) {
-      highlightedStates[url] = item;
+  for (const [name, item] of Object.entries(state.highlightedStates)) {
+    if (name !== stateName) {
+      highlightedStates[name] = item;
     }
   }
+
   return { ...state, highlightedStates };
 }
 
@@ -27,19 +28,20 @@ export function reduceStatesUi(
   action: StatesUiAction,
 ): StatesUiState {
   if (action.type === "select") {
-    return { ...state, selectedDetailUrl: action.detailUrl };
+    return { ...state, selectedStateName: action.stateName };
   }
   if (action.type === "update-search") {
     return { ...state, searchText: action.searchText };
   }
-  if (Object.hasOwn(state.highlightedStates, action.state.detail)) {
-    return removeHighlight(state, action.state.detail);
+  if (Object.hasOwn(state.highlightedStates, action.state.state)) {
+    return removeHighlight(state, action.state.state);
   }
+
   return {
     ...state,
     highlightedStates: {
       ...state.highlightedStates,
-      [action.state.detail]: action.state,
+      [action.state.state]: action.state,
     },
   };
 }

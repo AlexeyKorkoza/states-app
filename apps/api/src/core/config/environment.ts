@@ -6,7 +6,6 @@ type Environment = Readonly<{
   databaseUrl: string;
   logLevel: string;
   nodeEnvironment: "development" | "test" | "production";
-  publicApiUrl: URL;
 }>;
 
 /**

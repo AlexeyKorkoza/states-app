@@ -16,21 +16,18 @@ const fetchStatePageMock = vi.mocked(fetchStatePage);
 
 const alabama = {
   counties: 67,
-  detail: "http://localhost:3000/api/state/Alabama",
   population: 5024279,
   state: "Alabama",
 };
 
 const maine = {
   counties: 16,
-  detail: "http://localhost:3000/api/state/Maine",
   population: 1362359,
   state: "Maine",
 };
 
 const wyoming = {
   counties: 23,
-  detail: "http://localhost:3000/api/state/Wyoming",
   population: 576851,
   state: "Wyoming",
 };
