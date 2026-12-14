@@ -7,6 +7,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "db:import": "pnpm run build && node --env-file-if-exists=.env ./node_modules/typeorm-extension/bin/cli.mjs seed run -d dist/database/data-source.js",
     "db:migrate": "pnpm run build && node --env-file-if-exists=.env ./node_modules/typeorm/cli.js migration:run -d dist/database/data-source.js",
     "db:revert": "pnpm run build && node --env-file-if-exists=.env ./node_modules/typeorm/cli.js migration:revert -d dist/database/data-source.js",
     "lint": "eslint --max-warnings=0 .",
@@ -21,6 +22,7 @@
     "pg": "^8.23.1",
     "pino": "^10.4.0",
     "typeorm": "^1.1.4",
+    "typeorm-extension": "^4.8.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
