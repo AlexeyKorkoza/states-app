@@ -1,4 +1,4 @@
-import { environmentSchema } from "./environment.schema.js";
+import { environmentSchema } from "./environment.schema.ts";
 
 type Environment = Readonly<{
   allowedOrigins: readonly string[];

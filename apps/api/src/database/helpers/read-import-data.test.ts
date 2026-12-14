@@ -4,8 +4,8 @@ import { join } from "node:path";
 
 import { afterEach, describe, expect, it } from "vitest";
 
-import type { ImportRecord } from "../types/import-record.js";
-import { readImportData } from "./read-import-data.js";
+import type { ImportRecord } from "../types/import-record.ts";
+import { readImportData } from "./read-import-data.ts";
 
 const temporaryRoots: string[] = [];
 

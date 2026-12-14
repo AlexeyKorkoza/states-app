@@ -3,9 +3,9 @@ import { relative, resolve } from "node:path";
 
 import { z } from "zod";
 
-import { countySourceSchema } from "../schemas/county-source.schema.js";
-import { stateSourceSchema } from "../schemas/state-source.schema.js";
-import type { ImportRecord } from "../types/import-record.js";
+import { countySourceSchema } from "../schemas/county-source.schema.ts";
+import { stateSourceSchema } from "../schemas/state-source.schema.ts";
+import type { ImportRecord } from "../types/import-record.ts";
 
 const COUNTY_DIRECTORY_NAME = "states";
 const COUNTY_FILE_EXTENSION = ".json";

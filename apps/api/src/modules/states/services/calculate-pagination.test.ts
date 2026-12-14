@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { AppError } from "../../../core/errors/app-error.js";
-import { calculatePagination } from "./calculate-pagination.js";
+import { AppError } from "../../../core/errors/app-error.ts";
+import { calculatePagination } from "./calculate-pagination.ts";
 
 function readAppError(action: () => void): AppError {
   try {

@@ -1,4 +1,4 @@
-import type { ImportRecord } from "../types/import-record.js";
+import type { ImportRecord } from "../types/import-record.ts";
 
 function assertNonNegativeInteger(value: number, label: string): void {
   if (!Number.isSafeInteger(value) || value < 0) {

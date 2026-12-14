@@ -1,4 +1,4 @@
-import { AppError } from "../../../core/errors/app-error.js";
+import { AppError } from "../../../core/errors/app-error.ts";
 
 const INVALID_STATE_NAME = "State name is invalid";
 

@@ -1,4 +1,4 @@
-import type { StateListRow } from "./state-list-row.js";
+import type { StateListRow } from "./state-list-row.ts";
 
 /**
  * One page of state rows and the total number of states.

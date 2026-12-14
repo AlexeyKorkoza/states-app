@@ -5,9 +5,9 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 import type { Logger } from "pino";
 
-import { createApp } from "./app.js";
-import { parseEnvironment } from "./core/config/environment.js";
-import { createLogger } from "./core/logging/logger.js";
+import { createApp } from "./app.ts";
+import { parseEnvironment } from "./core/config/environment.ts";
+import { createLogger } from "./core/logging/logger.ts";
 
 function isExecutedDirectly(): boolean {
   const entryPath = process.argv[1];

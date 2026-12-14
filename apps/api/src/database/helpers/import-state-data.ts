@@ -1,4 +1,4 @@
-import type { ImportRecord } from "../types/import-record.js";
+import type { ImportRecord } from "../types/import-record.ts";
 
 type ReplaceCountiesInput = Readonly<{
   counties: ImportRecord["counties"];

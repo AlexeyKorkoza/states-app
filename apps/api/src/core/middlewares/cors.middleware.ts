@@ -1,7 +1,7 @@
 import cors from "cors";
 import type { RequestHandler } from "express";
 
-import { REQUEST_ID_HEADER } from "../constants/constants.js";
+import { REQUEST_ID_HEADER } from "../constants/constants.ts";
 
 /**
  * Creates CORS middleware for the configured origin allowlist.

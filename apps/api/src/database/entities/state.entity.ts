@@ -6,7 +6,7 @@ import {
   type Relation,
 } from "typeorm";
 
-import { CountyEntity } from "./county.entity.js";
+import { CountyEntity } from "./county.entity.ts";
 
 /**
  * State row stored in the public schema.

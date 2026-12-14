@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import type { ImportRecord } from "../types/import-record.js";
-import { importStateData } from "./import-state-data.js";
+import type { ImportRecord } from "../types/import-record.ts";
+import { importStateData } from "./import-state-data.ts";
 
 type RecordedCall =
   | Readonly<{

@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { AppError } from "../../../core/errors/app-error.js";
-import type { StatesRepository } from "../repositories/states.repository.js";
-import type { ListStatesResult } from "../types/list-states-result.js";
-import type { StateDetailRecord } from "../types/state-detail-record.js";
-import { StatesService } from "./states.service.js";
+import { AppError } from "../../../core/errors/app-error.ts";
+import type { StatesRepository } from "../repositories/states.repository.ts";
+import type { ListStatesResult } from "../types/list-states-result.ts";
+import type { StateDetailRecord } from "../types/state-detail-record.ts";
+import { StatesService } from "./states.service.ts";
 
 const PUBLIC_API_URL = new URL("https://api.example.com/v1");
 const UNSAFE_INTEGER = "9007199254740993";

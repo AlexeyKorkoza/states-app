@@ -4,8 +4,8 @@ import express, { type Express } from "express";
 import { describe, expect, it } from "vitest";
 import { z, ZodError } from "zod";
 
-import { AppError } from "./app-error.js";
-import { createErrorHandler } from "./error-handler.js";
+import { AppError } from "./app-error.ts";
+import { createErrorHandler } from "./error-handler.ts";
 
 const REQUEST_ID_HEADER = "x-request-id";
 const UUID_PATTERN =

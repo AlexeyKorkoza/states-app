@@ -3,9 +3,9 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
-import type { ImportRecord } from "../types/import-record.js";
-import { readImportData } from "./read-import-data.js";
-import { validateImportData } from "./validate-import-data.js";
+import type { ImportRecord } from "../types/import-record.ts";
+import { readImportData } from "./read-import-data.ts";
+import { validateImportData } from "./validate-import-data.ts";
 
 const PACKAGED_STATE_COUNT = 51;
 
