@@ -70,13 +70,13 @@ describe("StatesService", () => {
       items: [
         {
           counties: 3,
-          detail: "https://api.example.com/v1/state/New%20York",
+          detail: "https://api.example.com/v1/api/state/New%20York",
           population: 100,
           state: "New York",
         },
         {
           counties: 0,
-          detail: "https://api.example.com/v1/state/Alaska",
+          detail: "https://api.example.com/v1/api/state/Alaska",
           population: 5,
           state: "Alaska",
         },

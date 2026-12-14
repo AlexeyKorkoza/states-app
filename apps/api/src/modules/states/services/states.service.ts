@@ -1,19 +1,19 @@
+import { API_ROUTE_PREFIX } from "../../../core/constants/constants.ts";
 import { AppError } from "../../../core/errors/app-error.ts";
-import type { CountyListItem } from "../models/county-list-item.ts";
-import type { StateDetail } from "../models/state-detail.ts";
-import type { StateListItem } from "../models/state-list-item.ts";
-import type { StateListPage } from "../models/state-list-page.ts";
+import { PAGINATION_LIMITS } from "../constants/pagination-limits.ts";
+import type { CountyListItemDto } from "../dtos/county-list-item.dto.ts";
+import type { StateDetailDto } from "../dtos/state-detail.dto.ts";
+import type { StateListItemDto } from "../dtos/state-list-item.dto.ts";
+import type { StateListPageDto } from "../dtos/state-list-page.dto.ts";
 import type { StatesRepository } from "../repositories/states.repository.ts";
 import type { CountyRow } from "../types/county-row.ts";
 import type { GetStateDetailQuery } from "../types/get-state-detail-query.ts";
 import type { ListStatesQuery } from "../types/list-states-query.ts";
 import type { StateListRow } from "../types/state-list-row.ts";
-import { calculatePagination } from "./calculate-pagination.ts";
-import { normalizeStateName } from "./normalize-state-name.ts";
+import { calculatePagination } from "./calculate-pagination.service.ts";
+import { normalizeStateName } from "./normalize-state-name.service.ts";
 
-const COUNTY_DEFAULT_PAGE_SIZE = 50;
 const DECIMAL_DIGITS = /^[0-9]+$/u;
-const STATE_LIST_DEFAULT_PAGE_SIZE = 20;
 
 function throwUnexpectedError(): never {
   throw new AppError({
@@ -44,13 +44,16 @@ function buildStateDetailUrl(publicApiUrl: URL, stateName: string): string {
   const baseHref = publicApiUrl.href.endsWith("/")
     ? publicApiUrl.href
     : `${publicApiUrl.href}/`;
-  return new URL(`state/${encodeURIComponent(stateName)}`, baseHref).toString();
+  return new URL(
+    `${API_ROUTE_PREFIX.slice(1)}/state/${encodeURIComponent(stateName)}`,
+    baseHref,
+  ).toString();
 }
 
 function mapStateListItem(
   publicApiUrl: URL,
   item: StateListRow,
-): StateListItem {
+): StateListItemDto {
   return {
     counties: convertNonNegativeSafeInteger(item.countyCount),
     detail: buildStateDetailUrl(publicApiUrl, item.name),
@@ -59,7 +62,7 @@ function mapStateListItem(
   };
 }
 
-function mapCountyListItem(county: CountyRow): CountyListItem {
+function mapCountyListItem(county: CountyRow): CountyListItemDto {
   return {
     name: county.name,
     population: convertNonNegativeSafeInteger(county.population),
@@ -85,9 +88,9 @@ export class StatesService {
    * @param input - Optional page and page size. The default page size is 20.
    * @returns The state page and its pagination metadata.
    */
-  public async listStates(input: ListStatesQuery): Promise<StateListPage> {
+  public async listStates(input: ListStatesQuery): Promise<StateListPageDto> {
     const requested = calculatePagination({
-      defaultPageSize: STATE_LIST_DEFAULT_PAGE_SIZE,
+      defaultPageSize: PAGINATION_LIMITS.defaultStatePageSize,
       page: input.page,
       pageSize: input.pageSize,
       totalItems: 0,
@@ -102,7 +105,7 @@ export class StatesService {
         return mapStateListItem(this.publicApiUrl, item);
       }),
       pagination: calculatePagination({
-        defaultPageSize: STATE_LIST_DEFAULT_PAGE_SIZE,
+        defaultPageSize: PAGINATION_LIMITS.defaultStatePageSize,
         page: requested.page,
         pageSize: requested.pageSize,
         totalItems,
@@ -117,10 +120,10 @@ export class StatesService {
    */
   public async getStateDetail(
     input: GetStateDetailQuery,
-  ): Promise<StateDetail> {
+  ): Promise<StateDetailDto> {
     const stateName = normalizeStateName(input.stateName);
     const requested = calculatePagination({
-      defaultPageSize: COUNTY_DEFAULT_PAGE_SIZE,
+      defaultPageSize: PAGINATION_LIMITS.defaultCountyPageSize,
       page: input.page,
       pageSize: input.pageSize,
       totalItems: 0,
@@ -147,7 +150,7 @@ export class StatesService {
       countyPopulation,
       items: result.counties.map(mapCountyListItem),
       pagination: calculatePagination({
-        defaultPageSize: COUNTY_DEFAULT_PAGE_SIZE,
+        defaultPageSize: PAGINATION_LIMITS.defaultCountyPageSize,
         page: requested.page,
         pageSize: requested.pageSize,
         totalItems: countyCount,
