@@ -13,6 +13,7 @@
 - Treat `docs/superpowers/specs/2026-12-13-us-states-application-design.md` as the source of truth.
 - Use the latest stable package releases compatible with the active Node.js LTS release and pin them in `pnpm-lock.yaml`.
 - Use strict TypeScript and never use `any`.
+- In NodeNext code, write relative imports with a `.ts` extension. `rewriteRelativeImportExtensions` rewrites those specifiers to `.js` in emitted JavaScript. Do not put a `.js` suffix on a TypeScript relative import. Package imports stay extensionless. Vite application imports stay extensionless.
 - Use one export per source file.
 - Use kebab-case file and directory names.
 - Keep functions focused, use explicit parameter and return types, and avoid blank lines inside functions.
@@ -29,6 +30,7 @@
 ### Task 1: Establish the pnpm Workspace and Quality Gates
 
 **Files:**
+
 - Create: `package.json`
 - Create: `pnpm-workspace.yaml`
 - Create: `tsconfig.base.json`
@@ -42,6 +44,7 @@
 - Generate: `pnpm-lock.yaml`
 
 **Interfaces:**
+
 - Produces root commands: `format`, `format:check`, `lint`, `typecheck`, `test`, and `build`.
 - Produces the strict TypeScript baseline inherited by both applications.
 - Produces a pre-commit command that runs `pnpm exec lint-staged`.
@@ -101,6 +104,7 @@ Do not add files under `docs/`.
 ### Task 2: Bootstrap the Express API Platform
 
 **Files:**
+
 - Create: `apps/api/package.json`
 - Create: `apps/api/tsconfig.json`
 - Create: `apps/api/vitest.config.ts`
@@ -117,6 +121,7 @@ Do not add files under `docs/`.
 - Test: `apps/api/src/core/errors/error-handler.test.ts`
 
 **Interfaces:**
+
 - Produces `createApp(dependencies): Express`.
 - Produces `parseEnvironment(input: NodeJS.ProcessEnv): Environment`.
 - Produces `AppError` carrying `statusCode`, `code`, and safe `message`.
@@ -193,6 +198,7 @@ git commit -m "feat(api): bootstrap express platform"
 ### Task 3: Add TypeORM Entities and the Initial Migration
 
 **Files:**
+
 - Create: `apps/api/src/database/data-source.ts`
 - Create: `apps/api/src/database/entities/state.entity.ts`
 - Create: `apps/api/src/database/entities/county.entity.ts`
@@ -203,6 +209,7 @@ git commit -m "feat(api): bootstrap express platform"
 - Test: `apps/api/src/database/entities/county.entity.test.ts`
 
 **Interfaces:**
+
 - Produces `StateEntity` with `id`, `name`, `population`, and `counties`.
 - Produces `CountyEntity` with `id`, `stateId`, `name`, `population`, and `state`.
 - Produces a TypeORM `DataSource` configured only from validated environment values.
@@ -261,6 +268,7 @@ git commit -m "feat(api): add state and county schema"
 ### Task 4: Build the Transactional JSON Importer
 
 **Files:**
+
 - Create: `apps/api/data/usa-states/USA-states.json`
 - Create: `apps/api/data/states/*.json`
 - Create: `apps/api/src/database/import/state-source.schema.ts`
@@ -276,6 +284,7 @@ git commit -m "feat(api): add state and county schema"
 - Test: `apps/api/src/database/import/import-state-data.test.ts`
 
 **Interfaces:**
+
 - Produces `readImportData(rootPath: string): Promise<readonly ImportRecord[]>`.
 - Produces `validateImportData(records): readonly ImportRecord[]`.
 - Produces `importStateData(input): Promise<ImportSummary>`.
@@ -342,6 +351,7 @@ git commit -m "feat(api): add deterministic state data importer"
 ### Task 5: Implement Pagination and State Domain Services
 
 **Files:**
+
 - Create: `apps/api/src/modules/states/models/pagination-input.ts`
 - Create: `apps/api/src/modules/states/models/pagination-metadata.ts`
 - Create: `apps/api/src/modules/states/models/state-list-item.ts`
@@ -357,6 +367,7 @@ git commit -m "feat(api): add deterministic state data importer"
 - Test: `apps/api/src/modules/states/services/states.service.test.ts`
 
 **Interfaces:**
+
 - Produces `calculatePagination(input): PaginationMetadata`.
 - Produces `normalizeStateName(pathValue: string): string`.
 - Produces `StatesRepository.listStates(input)`.
@@ -423,9 +434,66 @@ git add apps/api/src/modules/states
 git commit -m "feat(api): add paginated state services"
 ```
 
-### Task 6: Expose State Routes, Readiness, and Swagger
+### Task 6: Use TypeScript Extensions for Relative Imports
 
 **Files:**
+
+- Modify: `tsconfig.base.json`
+- Modify: every relative import in `apps/api/src/**/*.ts`
+
+**Interfaces:**
+
+- Consumes the existing NodeNext API, which `tsc` emits and Node runs from `dist`.
+- Produces relative imports written with a `.ts` extension. Emitted JavaScript still imports `.js`.
+- Later NodeNext tasks must import relative TypeScript files with `.ts`. Package imports stay extensionless.
+
+- [ ] **Step 1: Allow TypeScript extensions in source**
+
+In `tsconfig.base.json`, keep `"module": "NodeNext"` and `"moduleResolution": "NodeNext"`. Add:
+
+```json
+"rewriteRelativeImportExtensions": true
+```
+
+Do not switch the API build to a bundler. Do not allow extensionless relative imports. Node ESM cannot resolve them, and the database commands run `node` on `dist`.
+
+- [ ] **Step 2: Rewrite API relative imports**
+
+Change relative specifiers that end in `.js` to `.ts`, including `import type` and dynamic `import()`. Leave package imports unchanged, for example `typeorm`, `express`, and `vitest`.
+
+```ts
+import { AppError } from "../../../core/errors/app-error.ts";
+import type { PaginationInput } from "../models/pagination-input.ts";
+```
+
+- [ ] **Step 3: Verify source, emit, and the API checks**
+
+Confirm no relative import under `apps/api/src` still ends in `.js`. Build the API and confirm emitted relative imports end in `.js`.
+
+Run:
+
+```bash
+pnpm --filter api typecheck
+pnpm --filter api lint
+pnpm --filter api test
+pnpm --filter api build
+```
+
+Expected: PASS. PostgreSQL integration tests remain deferred. Do not claim SQL was executed.
+
+- [ ] **Step 4: Commit the import rewrite**
+
+```bash
+git add tsconfig.base.json apps/api/src
+git commit -m "refactor(api): import TypeScript files with .ts extensions"
+```
+
+Do not add files under `docs/`.
+
+### Task 7: Expose State Routes, Readiness, and Swagger
+
+**Files:**
+
 - Create: `apps/api/src/modules/states/schemas/list-states-query.schema.ts`
 - Create: `apps/api/src/modules/states/schemas/state-detail-params.schema.ts`
 - Create: `apps/api/src/modules/states/schemas/state-detail-query.schema.ts`
@@ -442,6 +510,7 @@ git commit -m "feat(api): add paginated state services"
 - Test: `apps/api/src/core/openapi/openapi-document.test.ts`
 
 **Interfaces:**
+
 - Produces `GET /states`.
 - Produces `GET /state/:stateName`.
 - Produces `GET /ready`.
@@ -492,9 +561,10 @@ git add apps/api/src package.json pnpm-lock.yaml
 git commit -m "feat(api): expose state endpoints and swagger"
 ```
 
-### Task 7: Bootstrap the React Application and API Boundary
+### Task 8: Bootstrap the React Application and API Boundary
 
 **Files:**
+
 - Create: `apps/web/package.json`
 - Create: `apps/web/tsconfig.json`
 - Create: `apps/web/vite.config.ts`
@@ -514,6 +584,7 @@ git commit -m "feat(api): expose state endpoints and swagger"
 - Test: `apps/web/src/shared/api/api-client.test.ts`
 
 **Interfaces:**
+
 - Produces `requestJson(input): Promise<unknown>`.
 - Produces validated `WebEnvironment`.
 - Produces a root QueryClient with stale-while-revalidate defaults.
@@ -567,9 +638,10 @@ git add apps/web package.json pnpm-lock.yaml
 git commit -m "feat(web): bootstrap react application"
 ```
 
-### Task 8: Implement State API Schemas and Infinite Queries
+### Task 9: Implement State API Schemas and Infinite Queries
 
 **Files:**
+
 - Create: `apps/web/src/features/states/api/state-list-item.schema.ts`
 - Create: `apps/web/src/features/states/api/county-list-item.schema.ts`
 - Create: `apps/web/src/features/states/api/pagination.schema.ts`
@@ -585,6 +657,7 @@ git commit -m "feat(web): bootstrap react application"
 - Test: `apps/web/src/features/states/queries/use-infinite-states-query.test.tsx`
 
 **Interfaces:**
+
 - Produces validated state page and detail page types.
 - Produces `fetchStatePage(page, signal)`.
 - Produces `fetchStateDetailPage(detailUrl, page, signal)`.
@@ -624,9 +697,10 @@ git add apps/web/src/features/states
 git commit -m "feat(web): add state query infrastructure"
 ```
 
-### Task 9: Implement Selection, Highlighting, and Filtering State
+### Task 10: Implement Selection, Highlighting, and Filtering State
 
 **Files:**
+
 - Create: `apps/web/src/features/states/state/states-ui-state.ts`
 - Create: `apps/web/src/features/states/state/states-ui-action.ts`
 - Create: `apps/web/src/features/states/state/states-ui-reducer.ts`
@@ -638,6 +712,7 @@ git commit -m "feat(web): add state query infrastructure"
 - Test: `apps/web/src/features/states/utils/filter-highlighted-states.test.ts`
 
 **Interfaces:**
+
 - Produces selected detail URL, highlighted-state map, and List #2 search text.
 - Produces actions to select, toggle highlight, and update search.
 - Produces `filterHighlightedStates(states, searchText)`.
@@ -676,9 +751,10 @@ git add apps/web/src/features/states/state apps/web/src/features/states/utils
 git commit -m "feat(web): add state selection and highlighting"
 ```
 
-### Task 10: Build the Two State Lists and Search
+### Task 11: Build the Two State Lists and Search
 
 **Files:**
+
 - Create: `apps/web/src/features/states/components/state-row.tsx`
 - Create: `apps/web/src/features/states/components/state-list.tsx`
 - Create: `apps/web/src/features/states/components/highlighted-state-list.tsx`
@@ -690,6 +766,7 @@ git commit -m "feat(web): add state selection and highlighting"
 - Test: `apps/web/src/features/states/components/highlighted-state-list.test.tsx`
 
 **Interfaces:**
+
 - Produces a reusable state row with click, double-click, Enter, Space, focus, and hover behavior.
 - Produces paginated List #1.
 - Produces filtered highlighted-only List #2.
@@ -738,9 +815,10 @@ git add apps/web/src/features/states apps/web/src/shared/hooks
 git commit -m "feat(web): add interactive state lists"
 ```
 
-### Task 11: Build the State Detail Panel
+### Task 12: Build the State Detail Panel
 
 **Files:**
+
 - Create: `apps/web/src/features/states/components/state-summary.tsx`
 - Create: `apps/web/src/features/states/components/population-match-status.tsx`
 - Create: `apps/web/src/features/states/components/county-row.tsx`
@@ -751,6 +829,7 @@ git commit -m "feat(web): add interactive state lists"
 - Test: `apps/web/src/features/states/components/state-detail-panel.test.tsx`
 
 **Interfaces:**
+
 - Produces locale-aware population formatting.
 - Produces a sticky state summary and independently scrolling county list.
 - Produces accessible match/mismatch status.
@@ -794,15 +873,17 @@ git add apps/web/src/features/states/components apps/web/src/shared/utils
 git commit -m "feat(web): add state population details"
 ```
 
-### Task 12: Assemble the Responsive Page and Accessibility Semantics
+### Task 13: Assemble the Responsive Page and Accessibility Semantics
 
 **Files:**
+
 - Create: `apps/web/src/pages/states-page.tsx`
 - Modify: `apps/web/src/app/app.tsx`
 - Modify: `apps/web/src/styles/index.css`
 - Test: `apps/web/src/pages/states-page.test.tsx`
 
 **Interfaces:**
+
 - Produces the complete four-area page.
 - Produces desktop three-column and mobile/tablet stacked layouts.
 
@@ -851,9 +932,10 @@ git add apps/web/src
 git commit -m "feat(web): assemble responsive states page"
 ```
 
-### Task 13: Containerize the Application and Startup Jobs
+### Task 14: Containerize the Application and Startup Jobs
 
 **Files:**
+
 - Create: `apps/api/Dockerfile`
 - Create: `apps/api/.dockerignore`
 - Create: `apps/web/Dockerfile`
@@ -864,6 +946,7 @@ git commit -m "feat(web): assemble responsive states page"
 - Modify: `package.json`
 
 **Interfaces:**
+
 - Produces `docker compose up --build`.
 - Produces PostgreSQL, migration, import, API, and web services.
 - Produces persistent PostgreSQL storage and health-aware startup ordering.
@@ -938,13 +1021,15 @@ git add apps/api/Dockerfile apps/api/.dockerignore apps/web/Dockerfile apps/web/
 git commit -m "build: add containerized application startup"
 ```
 
-### Task 14: Run Final Quality and Acceptance Verification
+### Task 15: Run Final Quality and Acceptance Verification
 
 **Files:**
+
 - Modify only files that fail an approved check.
 - Do not modify or stage files under `docs/` without explicit permission.
 
 **Interfaces:**
+
 - Produces a clean, reproducible implementation that satisfies the approved specification.
 
 - [ ] **Step 1: Run formatting validation**
