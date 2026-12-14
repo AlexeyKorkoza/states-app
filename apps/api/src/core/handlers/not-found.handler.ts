@@ -1,7 +1,7 @@
 import type { RequestHandler } from "express";
 
-import { NOT_FOUND_MESSAGE } from "../constants/constants.js";
-import { AppError } from "../errors/app-error.js";
+import { NOT_FOUND_MESSAGE } from "../constants/constants.ts";
+import { AppError } from "../errors/app-error.ts";
 
 /**
  * Creates the handler for routes that no router matched.

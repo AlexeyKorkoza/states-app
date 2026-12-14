@@ -1,7 +1,7 @@
 import type { RequestHandler } from "express";
 import type { Logger } from "pino";
 
-import { REQUEST_ID_HEADER } from "../constants/constants.js";
+import { REQUEST_ID_HEADER } from "../constants/constants.ts";
 
 /**
  * Logs each completed request with its method, path, status, and request id.

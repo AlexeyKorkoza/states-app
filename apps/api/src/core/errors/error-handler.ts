@@ -3,8 +3,8 @@ import { randomUUID } from "node:crypto";
 import type { ErrorRequestHandler, Request, Response } from "express";
 import { ZodError } from "zod";
 
-import { REQUEST_ID_HEADER } from "../constants/constants.js";
-import { AppError } from "./app-error.js";
+import { REQUEST_ID_HEADER } from "../constants/constants.ts";
+import { AppError } from "./app-error.ts";
 
 const UNEXPECTED_ERROR_MESSAGE = "Unexpected error";
 const VALIDATION_ERROR_MESSAGE = "Request validation failed";

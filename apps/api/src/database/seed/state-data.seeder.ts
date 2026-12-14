@@ -4,14 +4,14 @@ import { fileURLToPath } from "node:url";
 import type { DataSource, EntityManager } from "typeorm";
 import type { Seeder } from "typeorm-extension";
 
-import { parseEnvironment } from "../../core/config/environment.js";
-import { createLogger } from "../../core/logging/logger.js";
-import { CountyEntity } from "../entities/county.entity.js";
-import { StateEntity } from "../entities/state.entity.js";
-import { importStateData } from "../helpers/import-state-data.js";
-import { readImportData } from "../helpers/read-import-data.js";
-import { validateImportData } from "../helpers/validate-import-data.js";
-import type { ImportRecord } from "../types/import-record.js";
+import { parseEnvironment } from "../../core/config/environment.ts";
+import { createLogger } from "../../core/logging/logger.ts";
+import { CountyEntity } from "../entities/county.entity.ts";
+import { StateEntity } from "../entities/state.entity.ts";
+import { importStateData } from "../helpers/import-state-data.ts";
+import { readImportData } from "../helpers/read-import-data.ts";
+import { validateImportData } from "../helpers/validate-import-data.ts";
+import type { ImportRecord } from "../types/import-record.ts";
 
 const COUNTY_INSERT_COLUMNS = ["name", "population", "stateId"] as const;
 const STATE_NAME_COLUMN = "name";

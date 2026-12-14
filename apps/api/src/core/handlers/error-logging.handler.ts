@@ -1,8 +1,8 @@
 import type { ErrorRequestHandler } from "express";
 import type { Logger } from "pino";
 
-import { REQUEST_ID_HEADER } from "../constants/constants.js";
-import { createErrorHandler } from "../errors/error-handler.js";
+import { REQUEST_ID_HEADER } from "../constants/constants.ts";
+import { createErrorHandler } from "../errors/error-handler.ts";
 
 /**
  * Logs a failed request, then writes the stable error envelope.

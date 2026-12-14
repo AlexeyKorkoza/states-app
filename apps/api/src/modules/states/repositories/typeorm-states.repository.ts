@@ -1,15 +1,15 @@
 import type { DataSource } from "typeorm";
 
-import { AppError } from "../../../core/errors/app-error.js";
-import { CountyEntity } from "../../../database/entities/county.entity.js";
-import { StateEntity } from "../../../database/entities/state.entity.js";
-import type { CountyRow } from "../types/county-row.js";
-import type { GetStateDetailInput } from "../types/get-state-detail-input.js";
-import type { ListStatesInput } from "../types/list-states-input.js";
-import type { ListStatesResult } from "../types/list-states-result.js";
-import type { StateDetailRecord } from "../types/state-detail-record.js";
-import type { StateListRow } from "../types/state-list-row.js";
-import type { StatesRepository } from "./states.repository.js";
+import { AppError } from "../../../core/errors/app-error.ts";
+import { CountyEntity } from "../../../database/entities/county.entity.ts";
+import { StateEntity } from "../../../database/entities/state.entity.ts";
+import type { CountyRow } from "../types/county-row.ts";
+import type { GetStateDetailInput } from "../types/get-state-detail-input.ts";
+import type { ListStatesInput } from "../types/list-states-input.ts";
+import type { ListStatesResult } from "../types/list-states-result.ts";
+import type { StateDetailRecord } from "../types/state-detail-record.ts";
+import type { StateListRow } from "../types/state-list-row.ts";
+import type { StatesRepository } from "./states.repository.ts";
 
 type CountyAggregates = Readonly<{
   countyCount: number | string;

@@ -1,7 +1,7 @@
-import type { GetStateDetailInput } from "../types/get-state-detail-input.js";
-import type { ListStatesInput } from "../types/list-states-input.js";
-import type { ListStatesResult } from "../types/list-states-result.js";
-import type { StateDetailRecord } from "../types/state-detail-record.js";
+import type { GetStateDetailInput } from "../types/get-state-detail-input.ts";
+import type { ListStatesInput } from "../types/list-states-input.ts";
+import type { ListStatesResult } from "../types/list-states-result.ts";
+import type { StateDetailRecord } from "../types/state-detail-record.ts";
 
 /**
  * Read port for paginated state and county queries.

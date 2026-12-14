@@ -1,6 +1,6 @@
 import express, { type RequestHandler } from "express";
 
-import { JSON_BODY_LIMIT } from "../constants/constants.js";
+import { JSON_BODY_LIMIT } from "../constants/constants.ts";
 
 /**
  * Creates JSON body parsing middleware with the platform size limit.

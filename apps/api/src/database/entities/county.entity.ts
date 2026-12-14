@@ -8,7 +8,7 @@ import {
   Unique,
 } from "typeorm";
 
-import { StateEntity } from "./state.entity.js";
+import { StateEntity } from "./state.entity.ts";
 
 /**
  * County row owned by one state in the public schema.

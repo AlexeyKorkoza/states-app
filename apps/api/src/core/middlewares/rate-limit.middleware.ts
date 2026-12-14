@@ -4,7 +4,7 @@ import { rateLimit } from "express-rate-limit";
 import {
   RATE_LIMIT_MAX_REQUESTS,
   RATE_LIMIT_WINDOW_MS,
-} from "../constants/constants.js";
+} from "../constants/constants.ts";
 
 /**
  * Creates the shared request rate limiter.

@@ -1,11 +1,11 @@
 import { DataSource, type DataSourceOptions } from "typeorm";
 import type { SeederOptions } from "typeorm-extension";
 
-import { parseEnvironment } from "../core/config/environment.js";
-import { CountyEntity } from "./entities/county.entity.js";
-import { StateEntity } from "./entities/state.entity.js";
-import { CreateStateTables1765656000000 } from "./migrations/1765656000000-create-state-tables.js";
-import { StateDataSeeder } from "./seed/state-data.seeder.js";
+import { parseEnvironment } from "../core/config/environment.ts";
+import { CountyEntity } from "./entities/county.entity.ts";
+import { StateEntity } from "./entities/state.entity.ts";
+import { CreateStateTables1765656000000 } from "./migrations/1765656000000-create-state-tables.ts";
+import { StateDataSeeder } from "./seed/state-data.seeder.ts";
 
 const environment = parseEnvironment(process.env);
 

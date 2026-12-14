@@ -1,15 +1,15 @@
-import { AppError } from "../../../core/errors/app-error.js";
-import type { CountyListItem } from "../models/county-list-item.js";
-import type { StateDetail } from "../models/state-detail.js";
-import type { StateListItem } from "../models/state-list-item.js";
-import type { StateListPage } from "../models/state-list-page.js";
-import type { StatesRepository } from "../repositories/states.repository.js";
-import type { CountyRow } from "../types/county-row.js";
-import type { GetStateDetailQuery } from "../types/get-state-detail-query.js";
-import type { ListStatesQuery } from "../types/list-states-query.js";
-import type { StateListRow } from "../types/state-list-row.js";
-import { calculatePagination } from "./calculate-pagination.js";
-import { normalizeStateName } from "./normalize-state-name.js";
+import { AppError } from "../../../core/errors/app-error.ts";
+import type { CountyListItem } from "../models/county-list-item.ts";
+import type { StateDetail } from "../models/state-detail.ts";
+import type { StateListItem } from "../models/state-list-item.ts";
+import type { StateListPage } from "../models/state-list-page.ts";
+import type { StatesRepository } from "../repositories/states.repository.ts";
+import type { CountyRow } from "../types/county-row.ts";
+import type { GetStateDetailQuery } from "../types/get-state-detail-query.ts";
+import type { ListStatesQuery } from "../types/list-states-query.ts";
+import type { StateListRow } from "../types/state-list-row.ts";
+import { calculatePagination } from "./calculate-pagination.ts";
+import { normalizeStateName } from "./normalize-state-name.ts";
 
 const COUNTY_DEFAULT_PAGE_SIZE = 50;
 const DECIMAL_DIGITS = /^[0-9]+$/u;

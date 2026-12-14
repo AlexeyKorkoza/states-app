@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { AppError } from "../../../core/errors/app-error.js";
-import { normalizeStateName } from "./normalize-state-name.js";
+import { AppError } from "../../../core/errors/app-error.ts";
+import { normalizeStateName } from "./normalize-state-name.ts";
 
 function readAppError(action: () => void): AppError {
   try {

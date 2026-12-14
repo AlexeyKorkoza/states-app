@@ -1,6 +1,6 @@
-import { AppError } from "../../../core/errors/app-error.js";
-import type { PaginationInput } from "../models/pagination-input.js";
-import type { PaginationMetadata } from "../models/pagination-metadata.js";
+import { AppError } from "../../../core/errors/app-error.ts";
+import type { PaginationInput } from "../models/pagination-input.ts";
+import type { PaginationMetadata } from "../models/pagination-metadata.ts";
 
 const DEFAULT_PAGE = 1;
 const MAXIMUM_PAGE_SIZE = 100;

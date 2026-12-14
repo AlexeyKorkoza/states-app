@@ -1,5 +1,5 @@
-import type { PaginationMetadata } from "./pagination-metadata.js";
-import type { StateListItem } from "./state-list-item.js";
+import type { PaginationMetadata } from "./pagination-metadata.ts";
+import type { StateListItem } from "./state-list-item.ts";
 
 /**
  * One page of states and its pagination metadata.

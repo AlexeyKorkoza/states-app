@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { parseEnvironment } from "./environment.js";
+import { parseEnvironment } from "./environment.ts";
 
 const validEnvironment = {
   API_PORT: "3000",

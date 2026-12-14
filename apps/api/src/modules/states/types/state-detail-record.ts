@@ -1,4 +1,4 @@
-import type { CountyRow } from "./county-row.js";
+import type { CountyRow } from "./county-row.ts";
 
 /**
  * One state, its whole-state county aggregates, and one county page.
