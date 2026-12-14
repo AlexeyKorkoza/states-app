@@ -7,6 +7,6 @@ export default defineConfig({
     },
     environment: "jsdom",
     include: ["src/**/*.test.ts", "src/**/*.test.tsx"],
-    setupFiles: ["./src/shared/test/setup-test-server.ts"],
+    setupFiles: ["./src/shared/test/setup-tests.ts"],
   },
 });
