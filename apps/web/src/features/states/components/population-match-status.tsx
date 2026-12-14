@@ -18,7 +18,9 @@ export function PopulationMatchStatus(
     ? "Populations match"
     : "Populations do not match";
   const StatusIcon = props.isMatch ? Check : X;
-  const colorClass = props.isMatch ? "text-emerald-700" : "text-destructive";
+  const colorClass = props.isMatch
+    ? "w-fit rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-emerald-700"
+    : "w-fit rounded-full border border-red-200 bg-red-50 px-3 py-1 text-destructive";
 
   return (
     <p

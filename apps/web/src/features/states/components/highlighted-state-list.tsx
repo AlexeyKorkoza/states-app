@@ -2,6 +2,7 @@ import { type ReactElement } from "react";
 
 import { useStatesUi } from "../state/use-states-ui";
 import { filterHighlightedStates } from "../utils/filter-highlighted-states";
+import { HIGHLIGHTED_STATES_LIST_ID } from "./highlighted-states-list-id";
 import { StateRow } from "./state-row";
 
 /**
@@ -17,12 +18,18 @@ export function HighlightedStateList(): ReactElement {
   );
   let body: ReactElement;
   if (highlightedStates.length === 0) {
-    body = <p>No highlighted states.</p>;
+    body = (
+      <p className="px-4 py-6 text-sm text-amber-900">No highlighted states.</p>
+    );
   } else if (visibleStates.length === 0) {
-    body = <p>No highlighted states match your search.</p>;
+    body = (
+      <p className="px-4 py-6 text-sm text-amber-900">
+        No highlighted states match your search.
+      </p>
+    );
   } else {
     body = (
-      <ul>
+      <ul className="flex flex-col gap-1 p-2">
         {visibleStates.map((item) => {
           return (
             <li key={item.state}>
@@ -45,9 +52,21 @@ export function HighlightedStateList(): ReactElement {
   }
 
   return (
-    <section aria-label="Highlighted states">
+    <section
+      aria-label="Highlighted states"
+      className="flex min-h-0 flex-1 flex-col"
+      id={HIGHLIGHTED_STATES_LIST_ID}
+    >
+      <div className="border-b border-amber-100 bg-amber-50 px-4 py-3">
+        <h2 className="text-sm font-semibold text-amber-950">
+          Highlighted states
+        </h2>
+        <p className="mt-1 text-xs text-amber-800">
+          Search applies only to this list.
+        </p>
+      </div>
       <div
-        className="h-72 overflow-y-auto"
+        className="h-72 min-h-0 flex-1 overflow-y-auto"
         data-testid="highlighted-state-list-scroll"
       >
         {body}

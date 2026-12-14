@@ -31,9 +31,18 @@ export function StateList(): ReactElement {
   });
 
   return (
-    <section aria-label="All states">
+    <section
+      aria-label="All states"
+      className="flex flex-col overflow-hidden rounded-xl border border-sky-200 bg-white shadow-sm lg:h-full lg:min-h-0"
+    >
+      <div className="border-b border-sky-100 bg-sky-50 px-4 py-3">
+        <h2 className="text-sm font-semibold text-sky-950">All states</h2>
+        <p className="mt-1 text-xs text-sky-800">
+          Click to select. Double-click or Space to highlight.
+        </p>
+      </div>
       <div
-        className="h-72 overflow-y-auto"
+        className="h-72 max-h-72 shrink-0 overflow-y-auto md:h-96 md:max-h-96 lg:h-auto lg:max-h-none lg:min-h-0 lg:flex-1"
         data-testid="state-list-scroll"
         ref={scrollRootRef}
       >

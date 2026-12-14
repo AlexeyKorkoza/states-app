@@ -36,10 +36,14 @@ export function CountyList(props: CountyListProps): ReactElement {
 
   return (
     <div
-      className="h-72 overflow-y-auto"
+      className="h-72 min-h-0 flex-1 overflow-y-auto"
       data-testid="county-list-scroll"
       ref={scrollRootRef}
     >
+      <div className="sticky top-0 flex items-center justify-between border-b border-teal-100 bg-teal-50 px-4 py-2 text-xs font-semibold tracking-wide text-teal-800 uppercase">
+        <span>County</span>
+        <span>Population</span>
+      </div>
       <ul aria-label="Counties">
         {props.counties.map((county) => {
           return (

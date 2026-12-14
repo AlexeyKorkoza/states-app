@@ -21,7 +21,7 @@ type StateListRowsProps = Readonly<{
  */
 export function StateListRows(props: StateListRowsProps): ReactElement {
   return (
-    <ul>
+    <ul className="flex flex-col gap-1 p-2">
       {props.items.map((item) => {
         return (
           <li key={item.state}>
