@@ -15,6 +15,7 @@ export function StateSearch(): ReactElement {
     <Input
       aria-controls={HIGHLIGHTED_STATES_LIST_ID}
       aria-label="Search highlighted states"
+      className="h-10 rounded-none border-0 border-b border-amber-200 bg-amber-50 px-4 shadow-none focus-visible:border-amber-400 focus-visible:ring-0"
       onChange={(event): void => {
         updateSearch(event.target.value);
       }}

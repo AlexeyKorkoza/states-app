@@ -19,7 +19,10 @@ export function StateDetailPanel(): ReactElement {
   const summary = pages[0];
 
   return (
-    <section aria-label="State details">
+    <section
+      aria-label="State details"
+      className="flex h-full min-h-80 flex-col overflow-hidden rounded-xl border border-teal-200 bg-white shadow-sm lg:min-h-0"
+    >
       <StateDetailContent
         canLoadNextPage={stateDetailService.canLoadNextPage({
           hasNextPage: query.hasNextPage,

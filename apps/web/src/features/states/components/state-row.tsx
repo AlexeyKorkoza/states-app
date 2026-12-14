@@ -28,8 +28,12 @@ export function StateRow(props: StateRowProps): ReactElement {
       aria-pressed={props.isHighlighted}
       aria-selected={props.isSelected}
       className={cn(
-        "flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
-        props.isSelected && "bg-muted",
+        "flex w-full items-center justify-between gap-2 rounded-lg border border-transparent px-3 py-2 text-left text-sm outline-none transition-colors hover:border-slate-200 hover:bg-slate-50 focus-visible:ring-3 focus-visible:ring-sky-300",
+        props.isHighlighted &&
+          !props.isSelected &&
+          "border-amber-200 bg-amber-50",
+        props.isSelected &&
+          "border-sky-300 bg-sky-100 font-medium text-sky-950",
       )}
       onClick={bindings.onClick}
       onKeyDown={(event): void => {
@@ -39,7 +43,12 @@ export function StateRow(props: StateRowProps): ReactElement {
     >
       <span>{props.stateName}</span>
       {props.isHighlighted ? (
-        <Badge variant="secondary">Highlighted</Badge>
+        <Badge
+          className="border-amber-300 bg-amber-100 text-amber-950"
+          variant="outline"
+        >
+          Highlighted
+        </Badge>
       ) : null}
     </button>
   );

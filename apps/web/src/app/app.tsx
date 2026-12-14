@@ -10,7 +10,7 @@ import { StatesPage } from "../pages/states-page";
  */
 export function App(): ReactElement {
   return (
-    <div className="min-h-dvh">
+    <div className="min-h-dvh bg-slate-100">
       <StatesPage />
     </div>
   );
