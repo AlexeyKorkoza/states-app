@@ -3,21 +3,13 @@ import type { DataSource } from "typeorm";
 import { AppError } from "../../../core/errors/app-error.js";
 import { CountyEntity } from "../../../database/entities/county.entity.js";
 import { StateEntity } from "../../../database/entities/state.entity.js";
+import type { CountyRow } from "../types/county-row.js";
+import type { GetStateDetailInput } from "../types/get-state-detail-input.js";
+import type { ListStatesInput } from "../types/list-states-input.js";
+import type { ListStatesResult } from "../types/list-states-result.js";
+import type { StateDetailRecord } from "../types/state-detail-record.js";
+import type { StateListRow } from "../types/state-list-row.js";
 import type { StatesRepository } from "./states.repository.js";
-
-type ListStatesInput = Parameters<StatesRepository["listStates"]>[0];
-
-type ListStatesResult = Awaited<ReturnType<StatesRepository["listStates"]>>;
-
-type StateListRow = ListStatesResult["items"][number];
-
-type GetStateDetailInput = Parameters<StatesRepository["getStateDetail"]>[0];
-
-type StateDetailRecord = NonNullable<
-  Awaited<ReturnType<StatesRepository["getStateDetail"]>>
->;
-
-type CountyRow = StateDetailRecord["counties"][number];
 
 type CountyAggregates = Readonly<{
   countyCount: number | string;

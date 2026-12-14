@@ -1,40 +1,7 @@
-type ListStatesInput = Readonly<{
-  limit: number;
-  offset: number;
-}>;
-
-type StateListRow = Readonly<{
-  countyCount: number | string;
-  id: number;
-  name: string;
-  population: number | string;
-}>;
-
-type ListStatesResult = Readonly<{
-  items: readonly StateListRow[];
-  totalItems: number | string;
-}>;
-
-type GetStateDetailInput = Readonly<{
-  countyLimit: number;
-  countyOffset: number;
-  stateName: string;
-}>;
-
-type CountyRow = Readonly<{
-  id: number;
-  name: string;
-  population: number | string;
-}>;
-
-type StateDetailRecord = Readonly<{
-  counties: readonly CountyRow[];
-  countyCount: number | string;
-  countyPopulationTotal: number | string;
-  id: number;
-  name: string;
-  population: number | string;
-}>;
+import type { GetStateDetailInput } from "../types/get-state-detail-input.js";
+import type { ListStatesInput } from "../types/list-states-input.js";
+import type { ListStatesResult } from "../types/list-states-result.js";
+import type { StateDetailRecord } from "../types/state-detail-record.js";
 
 /**
  * Read port for paginated state and county queries.

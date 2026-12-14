@@ -1,62 +1,22 @@
 import { describe, expect, it, vi } from "vitest";
 
 import { AppError } from "../../../core/errors/app-error.js";
+import type { StatesRepository } from "../repositories/states.repository.js";
+import type { ListStatesResult } from "../types/list-states-result.js";
+import type { StateDetailRecord } from "../types/state-detail-record.js";
 import { StatesService } from "./states.service.js";
 
 const PUBLIC_API_URL = new URL("https://api.example.com/v1");
 const UNSAFE_INTEGER = "9007199254740993";
 
-type ListStatesInput = Readonly<{
-  limit: number;
-  offset: number;
-}>;
-
-type StateListRow = Readonly<{
-  countyCount: number | string;
-  id: number;
-  name: string;
-  population: number | string;
-}>;
-
-type ListStatesResult = Readonly<{
-  items: readonly StateListRow[];
-  totalItems: number | string;
-}>;
-
-type GetStateDetailInput = Readonly<{
-  countyLimit: number;
-  countyOffset: number;
-  stateName: string;
-}>;
-
-type StateDetailRecord = Readonly<{
-  counties: readonly Readonly<{
-    id: number;
-    name: string;
-    population: number | string;
-  }>[];
-  countyCount: number | string;
-  countyPopulationTotal: number | string;
-  id: number;
-  name: string;
-  population: number | string;
-}>;
-
-type RepositoryDouble = Readonly<{
-  getStateDetail: (
-    input: GetStateDetailInput,
-  ) => Promise<StateDetailRecord | undefined>;
-  listStates: (input: ListStatesInput) => Promise<ListStatesResult>;
-}>;
-
-function createService(repository: RepositoryDouble): StatesService {
+function createService(repository: StatesRepository): StatesService {
   return new StatesService(repository, PUBLIC_API_URL);
 }
 
 function createRepository(overrides: {
-  getStateDetail?: RepositoryDouble["getStateDetail"];
-  listStates?: RepositoryDouble["listStates"];
-}): RepositoryDouble {
+  getStateDetail?: StatesRepository["getStateDetail"];
+  listStates?: StatesRepository["listStates"];
+}): StatesRepository {
   return {
     getStateDetail:
       overrides.getStateDetail ??

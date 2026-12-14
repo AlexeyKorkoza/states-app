@@ -5,59 +5,6 @@ import type { PaginationMetadata } from "../models/pagination-metadata.js";
 const DEFAULT_PAGE = 1;
 const MAXIMUM_PAGE_SIZE = 100;
 
-function isPositiveSafeInteger(value: number): boolean {
-  return Number.isSafeInteger(value) && value >= 1;
-}
-
-function isNonNegativeSafeInteger(value: number): boolean {
-  return Number.isSafeInteger(value) && value >= 0;
-}
-
-function throwValidationError(message: string): never {
-  throw new AppError({
-    code: "VALIDATION_ERROR",
-    message,
-    statusCode: 400,
-  });
-}
-
-function throwUnexpectedError(): never {
-  throw new AppError({
-    code: "INTERNAL_ERROR",
-    message: "Unexpected error",
-    statusCode: 500,
-  });
-}
-
-function resolvePage(page: number | undefined): number {
-  const resolvedPage = page ?? DEFAULT_PAGE;
-  if (!isPositiveSafeInteger(resolvedPage)) {
-    throwValidationError("Page is invalid");
-  }
-  return resolvedPage;
-}
-
-function resolvePageSize(
-  pageSize: number | undefined,
-  defaultPageSize: number,
-): number {
-  const resolvedPageSize = pageSize ?? defaultPageSize;
-  if (
-    !isPositiveSafeInteger(resolvedPageSize) ||
-    resolvedPageSize > MAXIMUM_PAGE_SIZE
-  ) {
-    throwValidationError("Page size is invalid");
-  }
-  return resolvedPageSize;
-}
-
-function resolveTotalPages(totalItems: number, pageSize: number): number {
-  if (totalItems === 0) {
-    return 0;
-  }
-  return Math.ceil(totalItems / pageSize);
-}
-
 /**
  * Calculates pagination metadata from a page request and a known total.
  * @param input - Requested page, page size, default page size, and total items.
@@ -66,12 +13,38 @@ function resolveTotalPages(totalItems: number, pageSize: number): number {
 export function calculatePagination(
   input: PaginationInput,
 ): PaginationMetadata {
-  const page = resolvePage(input.page);
-  const pageSize = resolvePageSize(input.pageSize, input.defaultPageSize);
-  if (!isNonNegativeSafeInteger(input.totalItems)) {
-    throwUnexpectedError();
+  const page = input.page ?? DEFAULT_PAGE;
+  const pageSize = input.pageSize ?? input.defaultPageSize;
+  if (!Number.isSafeInteger(page) || page < 1) {
+    throw new AppError({
+      code: "VALIDATION_ERROR",
+      message: "Page is invalid",
+      statusCode: 400,
+    });
   }
-  const totalPages = resolveTotalPages(input.totalItems, pageSize);
+
+  if (
+    !Number.isSafeInteger(pageSize) ||
+    pageSize < 1 ||
+    pageSize > MAXIMUM_PAGE_SIZE
+  ) {
+    throw new AppError({
+      code: "VALIDATION_ERROR",
+      message: "Page size is invalid",
+      statusCode: 400,
+    });
+  }
+
+  if (!Number.isSafeInteger(input.totalItems) || input.totalItems < 0) {
+    throw new AppError({
+      code: "INTERNAL_ERROR",
+      message: "Unexpected error",
+      statusCode: 500,
+    });
+  }
+  const totalPages =
+    input.totalItems === 0 ? 0 : Math.ceil(input.totalItems / pageSize);
+
   return {
     hasNextPage: page < totalPages,
     hasPreviousPage: page > 1 && totalPages > 0,

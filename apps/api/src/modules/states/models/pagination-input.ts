@@ -3,7 +3,7 @@
  */
 export type PaginationInput = Readonly<{
   defaultPageSize: number;
-  page?: number;
-  pageSize?: number;
+  page?: number | undefined;
+  pageSize?: number | undefined;
   totalItems: number;
 }>;
