@@ -2,6 +2,7 @@ import { type ReactElement } from "react";
 
 import { useStatesUi } from "../state/use-states-ui";
 import { filterHighlightedStates } from "../utils/filter-highlighted-states";
+import { HIGHLIGHTED_STATES_LIST_ID } from "./highlighted-states-list-id";
 import { StateRow } from "./state-row";
 
 /**
@@ -45,7 +46,7 @@ export function HighlightedStateList(): ReactElement {
   }
 
   return (
-    <section aria-label="Highlighted states">
+    <section aria-label="Highlighted states" id={HIGHLIGHTED_STATES_LIST_ID}>
       <div
         className="h-72 overflow-y-auto"
         data-testid="highlighted-state-list-scroll"

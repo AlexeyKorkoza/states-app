@@ -13,7 +13,7 @@ import { StatesUiProvider } from "../features/states/state/states-ui-provider";
 export function StatesPage(): ReactElement {
   return (
     <StatesUiProvider>
-      <main className="grid gap-6 p-4 md:grid-cols-2 xl:grid-cols-3">
+      <main className="grid grid-cols-1 gap-6 p-4 lg:h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,2fr)] lg:overflow-hidden">
         <StateList />
         <div className="flex flex-col gap-3">
           <StateSearch />
