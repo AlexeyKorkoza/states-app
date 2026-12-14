@@ -69,7 +69,6 @@ State and county populations remain independently stored so a future county-edit
 - Vitest
 - React Testing Library
 - user-event
-- Mock Service Worker
 
 ### 5.3 API
 
@@ -199,22 +198,22 @@ Application tables use PostgreSQL's `public` schema.
 
 ### 9.1 `states`
 
-| Column | Type | Constraints | Meaning |
-|---|---|---|---|
-| `id` | `integer` | Generated identity, primary key | Internal relational identity |
-| `name` | `text` | Required, unique, non-empty after trimming | Canonical source state name |
-| `population` | `integer` | Required, non-negative | Independently recorded state population |
+| Column       | Type      | Constraints                                | Meaning                                 |
+| ------------ | --------- | ------------------------------------------ | --------------------------------------- |
+| `id`         | `integer` | Generated identity, primary key            | Internal relational identity            |
+| `name`       | `text`    | Required, unique, non-empty after trimming | Canonical source state name             |
+| `population` | `integer` | Required, non-negative                     | Independently recorded state population |
 
 `states.population` is imported from `USA-states.json`. It must never be derived from counties or automatically synchronized with county rows.
 
 ### 9.2 `counties`
 
-| Column | Type | Constraints | Meaning |
-|---|---|---|---|
-| `id` | `integer` | Generated identity, primary key | Internal relational identity |
-| `state_id` | `integer` | Required foreign key to `states.id` | Owning state |
-| `name` | `text` | Required, non-empty after trimming | Canonical source county name |
-| `population` | `integer` | Required, non-negative | Independently recorded county population |
+| Column       | Type      | Constraints                         | Meaning                                  |
+| ------------ | --------- | ----------------------------------- | ---------------------------------------- |
+| `id`         | `integer` | Generated identity, primary key     | Internal relational identity             |
+| `state_id`   | `integer` | Required foreign key to `states.id` | Owning state                             |
+| `name`       | `text`    | Required, non-empty after trimming  | Canonical source county name             |
+| `population` | `integer` | Required, non-negative              | Independently recorded county population |
 
 Additional constraints:
 
@@ -592,7 +591,7 @@ Web tests cover:
 - Match and mismatch rendering.
 - Query cancellation or stale-result protection.
 
-Tests use React Testing Library, user-event, fake timers where needed, and Mock Service Worker.
+Tests use React Testing Library, user-event, and fake timers where needed.
 
 ### 21.2 API Unit Tests
 

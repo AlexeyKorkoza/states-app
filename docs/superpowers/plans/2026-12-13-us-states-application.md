@@ -6,7 +6,7 @@
 
 **Architecture:** Use a pnpm monorepo with separately deployable `web` and `api` applications. The web uses feature-oriented React modules and TanStack Query; the plain Express API uses NestJS-style modules, controllers, services, repositories, and TypeORM-owned database infrastructure.
 
-**Tech Stack:** TypeScript, React, Vite, TanStack Query, Tailwind CSS, shadcn/ui, Express, TypeORM, PostgreSQL, Zod, OpenAPI/Swagger, Vitest, React Testing Library, Mock Service Worker, pnpm, Docker Compose, ESLint, Prettier, Husky, and lint-staged.
+**Tech Stack:** TypeScript, React, Vite, TanStack Query, Tailwind CSS, shadcn/ui, Express, TypeORM, PostgreSQL, Zod, OpenAPI/Swagger, Vitest, React Testing Library, pnpm, Docker Compose, ESLint, Prettier, Husky, and lint-staged.
 
 ## Global Constraints
 
@@ -588,7 +588,7 @@ git commit -m "feat(api): expose state endpoints and swagger"
 - Produces `requestJson(input): Promise<unknown>`.
 - Produces validated `WebEnvironment`.
 - Produces a root QueryClient with stale-while-revalidate defaults.
-- Produces reusable unit-test rendering and Mock Service Worker infrastructure.
+- Produces reusable unit-test rendering infrastructure.
 
 - [ ] **Step 1: Confirm the deferred integration-test boundary**
 
@@ -801,7 +801,7 @@ Keep page flattening, error-message mapping, and next-page eligibility out of Re
 
 - [ ] **Step 5: Write failing List #1 tests against the live API client**
 
-Register Mock Service Worker handlers for `GET http://localhost:3000/api/states`. Do not mock `fetchStatePage`, `useInfiniteStatesQuery`, or `prefetchStateDetail`.
+Cover `GET http://localhost:3000/api/states` through the API client. Do not mock `useInfiniteStatesQuery`.
 
 Verify:
 
@@ -815,7 +815,7 @@ Keep `StateList` as the query, scroll, and sentinel container. Split skeleton, e
 
 - [ ] **Step 7: Write failing List #2 tests**
 
-Keep List #1 on the MSW-backed `/states` contract. Verify highlighted-only content, immediate synchronization, search isolation from List #1, no extra search request after typing, no-highlight empty state, no-match empty state, selection, and unhighlight removal.
+Keep List #1 on the `/states` contract. Verify highlighted-only content, immediate synchronization, search isolation from List #1, no extra search request after typing, no-highlight empty state, no-match empty state, selection, and unhighlight removal.
 
 - [ ] **Step 8: Implement List #2 and search**
 
@@ -856,7 +856,7 @@ git commit -m "feat(web): add interactive state lists"
 **Interfaces:**
 
 - Consumes the selected state's absolute `detail` URL through `useInfiniteStateDetailQuery` and `fetchStateDetailPage`.
-- Consumes `GET {detail}?page={page}&pageSize=50` against Mock Service Worker. Do not mock the fetcher or query hook.
+- Consumes `GET {detail}?page={page}&pageSize=50` through `fetchStateDetailPage`. Do not mock that fetcher or `useInfiniteStateDetailQuery`.
 - Produces locale-aware population formatting.
 - Produces a sticky state summary and independently scrolling county list.
 - Produces accessible match/mismatch status.
@@ -871,7 +871,7 @@ Use `Intl.NumberFormat` through one shared utility.
 
 - [ ] **Step 3: Write failing detail-panel tests**
 
-Register MSW handlers for the selected item's `detail` URL. Verify unselected prompt, initial skeleton, state name, state population, county count, whole-state county total, matching status, mismatching status, county rows, next-page loading, incremental retry, initial retry, and stale-selection protection. The first county request must be `GET {detail}?page=1&pageSize=50`.
+Cover the selected item's `detail` URL through `fetchStateDetailPage`. Verify unselected prompt, initial skeleton, state name, state population, county count, whole-state county total, matching status, mismatching status, county rows, next-page loading, incremental retry, initial retry, and stale-selection protection. The first county request must be `GET {detail}?page=1&pageSize=50`.
 
 - [ ] **Step 4: Implement summary and match status**
 
