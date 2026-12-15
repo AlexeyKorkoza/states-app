@@ -4,7 +4,6 @@ const nonNegativeIntegerSchema = z.number().int().nonnegative();
 
 const paginationMetadataSchema = z.strictObject({
   hasNextPage: z.boolean(),
-  hasPreviousPage: z.boolean(),
   page: nonNegativeIntegerSchema,
   pageSize: nonNegativeIntegerSchema,
   totalItems: nonNegativeIntegerSchema,

@@ -6,7 +6,7 @@ import type { PaginationMetadataDto } from "../dtos/pagination-metadata.dto.ts";
 /**
  * Calculates pagination metadata from a page request and a known total.
  * @param input - Requested page, page size, default page size, and total items.
- * @returns Page metadata including next and previous flags.
+ * @returns Page metadata, including whether another page exists.
  */
 export function calculatePagination(
   input: PaginationInputDto,
@@ -45,7 +45,6 @@ export function calculatePagination(
 
   return {
     hasNextPage: page < totalPages,
-    hasPreviousPage: page > 1 && totalPages > 0,
     page,
     pageSize,
     totalItems: input.totalItems,

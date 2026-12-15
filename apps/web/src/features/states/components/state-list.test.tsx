@@ -41,7 +41,6 @@ function createPage(
     items: [...items],
     pagination: {
       hasNextPage,
-      hasPreviousPage: page > 1,
       page,
       pageSize: 20,
       totalItems: items.length,

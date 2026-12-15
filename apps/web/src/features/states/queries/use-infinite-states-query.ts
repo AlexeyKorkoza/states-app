@@ -11,6 +11,7 @@ function selectNextStatePage(lastPage: StatePage): number | undefined {
   if (!lastPage.pagination.hasNextPage) {
     return undefined;
   }
+
   return lastPage.pagination.page + 1;
 }
 

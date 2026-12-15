@@ -80,7 +80,6 @@ describe("StatesService", () => {
       ],
       pagination: {
         hasNextPage: true,
-        hasPreviousPage: true,
         page: 2,
         pageSize: 20,
         totalItems: 45,
@@ -98,7 +97,6 @@ describe("StatesService", () => {
     expect(listStates).toHaveBeenCalledWith({ limit: 20, offset: 0 });
     expect(actual.pagination).toEqual({
       hasNextPage: false,
-      hasPreviousPage: false,
       page: 1,
       pageSize: 20,
       totalItems: 0,
@@ -201,7 +199,6 @@ describe("StatesService", () => {
       ],
       pagination: {
         hasNextPage: true,
-        hasPreviousPage: false,
         page: 1,
         pageSize: 2,
         totalItems: 5,

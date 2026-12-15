@@ -23,7 +23,6 @@ describe("calculatePagination", () => {
     });
     expect(actual).toEqual({
       hasNextPage: true,
-      hasPreviousPage: false,
       page: 1,
       pageSize: 20,
       totalItems: 45,
@@ -38,7 +37,6 @@ describe("calculatePagination", () => {
     });
     expect(actual).toEqual({
       hasNextPage: true,
-      hasPreviousPage: false,
       page: 1,
       pageSize: 50,
       totalItems: 120,
@@ -55,7 +53,6 @@ describe("calculatePagination", () => {
     });
     expect(actual).toEqual({
       hasNextPage: true,
-      hasPreviousPage: true,
       page: 2,
       pageSize: 100,
       totalItems: 250,
@@ -151,14 +148,13 @@ describe("calculatePagination", () => {
     expect(actual.statusCode).toBe(400);
   });
 
-  it("reports an empty result as zero pages without next or previous", () => {
+  it("reports an empty result as zero pages", () => {
     const actual = calculatePagination({
       defaultPageSize: 20,
       totalItems: 0,
     });
     expect(actual).toEqual({
       hasNextPage: false,
-      hasPreviousPage: false,
       page: 1,
       pageSize: 20,
       totalItems: 0,
@@ -166,7 +162,7 @@ describe("calculatePagination", () => {
     });
   });
 
-  it("keeps an out-of-range page and clears the next flag", () => {
+  it("keeps an out-of-range page", () => {
     const actual = calculatePagination({
       defaultPageSize: 20,
       page: 5,
@@ -175,7 +171,6 @@ describe("calculatePagination", () => {
     });
     expect(actual).toEqual({
       hasNextPage: false,
-      hasPreviousPage: true,
       page: 5,
       pageSize: 20,
       totalItems: 25,
@@ -183,15 +178,15 @@ describe("calculatePagination", () => {
     });
   });
 
-  it("does not report a previous page when the total is empty", () => {
+  it("keeps the requested page when the total is empty", () => {
     const actual = calculatePagination({
       defaultPageSize: 20,
       page: 2,
       totalItems: 0,
     });
-    expect(actual.totalPages).toBe(0);
+    expect(actual.page).toBe(2);
     expect(actual.hasNextPage).toBe(false);
-    expect(actual.hasPreviousPage).toBe(false);
+    expect(actual.totalPages).toBe(0);
   });
 
   it("rounds the page count up from a partial last page", () => {
@@ -200,9 +195,8 @@ describe("calculatePagination", () => {
       pageSize: 20,
       totalItems: 21,
     });
-    expect(actual.totalPages).toBe(2);
     expect(actual.hasNextPage).toBe(true);
-    expect(actual.hasPreviousPage).toBe(false);
+    expect(actual.totalPages).toBe(2);
   });
 
   it("uses one page when the total fills the page exactly", () => {
@@ -211,32 +205,32 @@ describe("calculatePagination", () => {
       pageSize: 20,
       totalItems: 20,
     });
-    expect(actual.totalPages).toBe(1);
     expect(actual.hasNextPage).toBe(false);
-    expect(actual.hasPreviousPage).toBe(false);
+    expect(actual.totalPages).toBe(1);
   });
 
-  it("sets next and previous flags for a middle page", () => {
+  it("counts three pages for a middle page request", () => {
     const actual = calculatePagination({
       defaultPageSize: 20,
       page: 2,
       pageSize: 10,
       totalItems: 30,
     });
-    expect(actual.totalPages).toBe(3);
+    expect(actual.page).toBe(2);
     expect(actual.hasNextPage).toBe(true);
-    expect(actual.hasPreviousPage).toBe(true);
+    expect(actual.totalPages).toBe(3);
   });
 
-  it("clears the next flag on the last page", () => {
+  it("counts the same total on the last page", () => {
     const actual = calculatePagination({
       defaultPageSize: 20,
       page: 3,
       pageSize: 10,
       totalItems: 30,
     });
+    expect(actual.page).toBe(3);
     expect(actual.hasNextPage).toBe(false);
-    expect(actual.hasPreviousPage).toBe(true);
+    expect(actual.totalPages).toBe(3);
   });
 
   it("rejects a negative total", () => {

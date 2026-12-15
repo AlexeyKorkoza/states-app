@@ -9,7 +9,6 @@ const safeCountSchema = z.number().refine((value: number): boolean => {
  */
 export const paginationSchema = z.strictObject({
   hasNextPage: z.boolean(),
-  hasPreviousPage: z.boolean(),
   page: safeCountSchema,
   pageSize: safeCountSchema,
   totalItems: safeCountSchema,

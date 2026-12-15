@@ -45,7 +45,6 @@ function createDetailPage(input: DetailPageInput) {
     items: [...input.items],
     pagination: {
       hasNextPage: input.hasNextPage,
-      hasPreviousPage: input.page > 1,
       page: input.page,
       pageSize: 50,
       totalItems: input.items.length,

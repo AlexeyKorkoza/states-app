@@ -10,6 +10,8 @@ import { stateDetailQuerySchema } from "../../modules/states/schemas/state-detai
 import { stateResponseSchema } from "../../modules/states/schemas/state-response.schema.ts";
 import { API_ROUTE_PREFIX } from "../constants/constants.ts";
 
+const SWAGGER_UI_PATH = `${API_ROUTE_PREFIX}/swagger`;
+
 const REQUEST_ID_EXAMPLE = "4f8b1c0e-6d2a-4b7e-9c11-2a5d7e8f9012";
 
 const STATE_LIST_EXAMPLE = {
@@ -22,7 +24,6 @@ const STATE_LIST_EXAMPLE = {
   ],
   pagination: {
     hasNextPage: true,
-    hasPreviousPage: false,
     page: 1,
     pageSize: 20,
     totalItems: 51,
@@ -36,7 +37,6 @@ const STATE_DETAIL_EXAMPLE = {
   items: [{ name: "Autauga", population: 58805 }],
   pagination: {
     hasNextPage: true,
-    hasPreviousPage: false,
     page: 1,
     pageSize: 50,
     totalItems: 67,
@@ -216,6 +216,24 @@ function registerStateDetail(
   });
 }
 
+function registerSwaggerUi(registry: OpenAPIRegistry): void {
+  registry.registerPath({
+    method: "get",
+    path: SWAGGER_UI_PATH,
+    summary: "Swagger UI",
+    responses: {
+      "200": {
+        description: "Interactive documentation for this API.",
+        content: {
+          "text/html": {
+            schema: z.string(),
+          },
+        },
+      },
+    },
+  });
+}
+
 function registerOpenApiDocument(
   registry: OpenAPIRegistry,
   openApiDocumentSchema: ZodType,
@@ -274,7 +292,9 @@ export function createOpenApiDocument(): ReturnType<
   registerReadiness(registry, readinessStatusSchema);
   registerStates(registry, stateListPageSchema, errorResponseSchema);
   registerStateDetail(registry, stateDetailSchema, errorResponseSchema);
+  registerSwaggerUi(registry);
   registerOpenApiDocument(registry, openApiDocumentSchema);
+
   return new OpenApiGeneratorV31(registry.definitions).generateDocument({
     info: { title: "U.S. States API", version: "1.0.0" },
     openapi: "3.1.0",

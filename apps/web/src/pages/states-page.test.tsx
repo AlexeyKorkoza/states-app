@@ -41,7 +41,6 @@ function createStatePage(items: readonly (typeof alabama)[]) {
     items: [...items],
     pagination: {
       hasNextPage: false,
-      hasPreviousPage: false,
       page: 1,
       pageSize: 20,
       totalItems: items.length,
@@ -62,7 +61,6 @@ function createDetailPage() {
     ],
     pagination: {
       hasNextPage: false,
-      hasPreviousPage: false,
       page: 1,
       pageSize: 50,
       totalItems: 1,

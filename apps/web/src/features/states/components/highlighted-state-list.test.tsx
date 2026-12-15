@@ -39,7 +39,6 @@ function createPage(items: readonly (typeof maine)[]) {
     items: [...items],
     pagination: {
       hasNextPage: false,
-      hasPreviousPage: false,
       page: 1,
       pageSize: 20,
       totalItems: items.length,

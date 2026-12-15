@@ -24,7 +24,6 @@ const firstPage = {
   ],
   pagination: {
     hasNextPage: true,
-    hasPreviousPage: false,
     page: 1,
     pageSize: 20,
     totalItems: 2,
@@ -42,7 +41,6 @@ const lastPage = {
   ],
   pagination: {
     hasNextPage: false,
-    hasPreviousPage: true,
     page: 2,
     pageSize: 20,
     totalItems: 2,

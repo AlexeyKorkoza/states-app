@@ -13,7 +13,6 @@ const requestJsonMock = vi.mocked(requestJson);
 
 const pagination = {
   hasNextPage: false,
-  hasPreviousPage: false,
   page: 1,
   pageSize: 20,
   totalItems: 1,

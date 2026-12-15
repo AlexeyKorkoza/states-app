@@ -15,7 +15,6 @@ const STATE_NAME = "New York";
 
 const pagination = {
   hasNextPage: true,
-  hasPreviousPage: false,
   page: 1,
   pageSize: 50,
   totalItems: 62,

@@ -19,7 +19,6 @@ const STATE_LIST_PAGE: StateListPageDto = {
   ],
   pagination: {
     hasNextPage: true,
-    hasPreviousPage: false,
     page: 3,
     pageSize: 5,
     totalItems: 51,
@@ -33,7 +32,6 @@ const STATE_DETAIL: StateDetailDto = {
   items: [{ name: "Autauga", population: 58805 }],
   pagination: {
     hasNextPage: true,
-    hasPreviousPage: true,
     page: 2,
     pageSize: 10,
     totalItems: 67,
