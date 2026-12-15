@@ -7,8 +7,8 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "db:import": "pnpm run build && node --env-file-if-exists=.env ./node_modules/typeorm-extension/bin/cli.mjs seed run -d dist/database/data-source.js",
-    "db:migrate": "pnpm run build && node --env-file-if-exists=.env ./node_modules/typeorm/cli.js migration:run -d dist/database/data-source.js",
+    "db:import": "node --env-file-if-exists=.env ./node_modules/typeorm-extension/bin/cli.mjs seed run -d dist/database/data-source.js",
+    "db:migrate": "node --env-file-if-exists=.env ./node_modules/typeorm/cli.js migration:run -d dist/database/data-source.js",
     "db:revert": "pnpm run build && node --env-file-if-exists=.env ./node_modules/typeorm/cli.js migration:revert -d dist/database/data-source.js",
     "lint": "eslint --max-warnings=0 .",
     "start": "nodemon --legacy-watch --watch src --ext ts --exec \"pnpm run build && node dist/main.js\"",

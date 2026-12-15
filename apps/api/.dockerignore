@@ -1,0 +1,8 @@
+# Applies when the build context is apps/api.
+# compose.yaml builds from the repository root and uses the root .dockerignore.
+node_modules
+dist
+coverage
+.env
+.env.*
+*.log
