@@ -1,0 +1,13 @@
+.git
+.github
+.idea
+.superpowers
+**/node_modules
+**/dist
+**/coverage
+**/.env
+**/.env.*
+!apps/api/.env
+!apps/web/.env
+**/*.log
+docs
