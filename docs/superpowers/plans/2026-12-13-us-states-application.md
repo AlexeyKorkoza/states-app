@@ -967,10 +967,8 @@ git commit -m "feat(web): assemble responsive states page"
 - Create: `apps/api/.dockerignore`
 - Create: `apps/web/Dockerfile`
 - Create: `apps/web/.dockerignore`
-- Create: `apps/web/nginx.conf`
+- Create: `.dockerignore`
 - Create: `compose.yaml`
-- Create: `.env.example`
-- Modify: `package.json`
 
 **Interfaces:**
 
@@ -980,7 +978,7 @@ git commit -m "feat(web): assemble responsive states page"
 
 - [ ] **Step 1: Build production images locally**
 
-Create multi-stage images. Run final web and API processes as non-root users and copy only production artifacts into final stages.
+Create multi-stage images. Run final web and API processes as non-root users and copy only production artifacts into final stages. Serve the built web files with the base image default static configuration.
 
 Run:
 
@@ -1002,7 +1000,7 @@ Add:
 
 - [ ] **Step 3: Add safe example configuration**
 
-Document placeholders for database URL, public API URL, web origin, ports, runtime mode, and log level. Keep real local values and secrets untracked.
+Load `apps/api/.env` and `apps/web/.env` with Compose `env_file`. Keep those files untracked.
 
 - [ ] **Step 4: Verify container startup**
 
@@ -1027,7 +1025,7 @@ Run:
 ```bash
 curl --fail http://localhost:${API_PORT}/health
 curl --fail http://localhost:${API_PORT}/ready
-curl --fail "http://localhost:${API_PORT}/states?page=1&pageSize=20"
+curl --fail "http://localhost:${API_PORT}/api/states?page=1&pageSize=20"
 curl --fail http://localhost:${API_PORT}/docs/openapi.json
 ```
 
@@ -1044,7 +1042,7 @@ Restart and verify the named volume remains usable and the idempotent importer s
 - [ ] **Step 7: Commit containerization**
 
 ```bash
-git add apps/api/Dockerfile apps/api/.dockerignore apps/web/Dockerfile apps/web/.dockerignore apps/web/nginx.conf compose.yaml .env.example package.json
+git add .dockerignore apps/api/Dockerfile apps/api/.dockerignore apps/web/Dockerfile apps/web/.dockerignore compose.yaml
 git commit -m "build: add containerized application startup"
 ```
 
